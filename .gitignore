@@ -18,3 +18,23 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> projet : secrets et fichiers locaux ###
+# Toute variante locale des fichiers d'environnement (en plus de /.env.local ci-dessus)
+.env.local
+.env.*.local
+# Clés privées de déchiffrement des secrets Symfony, quel que soit l'environnement
+/config/secrets/*/*.decrypt.private.php
+# Clés et certificats
+*.pem
+*.key
+# Surcharges Docker personnelles
+/compose.override.yaml
+# Réglages locaux des agents IA (peuvent contenir des chemins/jetons personnels)
+/.claude/settings.local.json
+# IDE et système
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+###< projet ###
