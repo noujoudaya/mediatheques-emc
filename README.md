@@ -25,13 +25,13 @@ L'application est disponible sur <http://localhost:8080>.
 
 ### Comptes de démonstration
 
-Mot de passe commun : **`demo1234`**. Les comptes existent déjà en base ; la page de connexion arrive avec le niveau 3.
+Mot de passe commun : **`demo1234`**. Connexion : <http://localhost:8080/login>. Back-office : <http://localhost:8080/admin> (bibliothécaire ou administrateur).
 
 | Compte | Rôle | Ce qu'il permet de voir |
 |---|---|---|
-| `admin@demo.ma` | Administrateur | Tout le back-office |
-| `biblio@demo.ma` | Bibliothécaire | Prêts, retours, réservations, transferts |
-| `adherent@demo.ma` | Adhérente (Salma Benali, formule Standard, Talborjt) | 2 prêts en cours, dont 1 en retard ; 2e dans la file d'attente de *Harry Potter* ; *La Peste* à retirer ; historique et pénalités |
+| `admin@demo.ma` | Administrateur | Tout le back-office, y compris les sites et les formules |
+| `biblio@demo.ma` | Bibliothécaire | Back-office : catalogue, exemplaires, adhérents ; circulation en consultation |
+| `adherent@demo.ma` | Adhérente (Salma Benali, formule Standard, Talborjt) | Pas d'accès au back-office (403). Ses données : 2 prêts en cours, dont 1 en retard ; 2e dans la file d'attente de *Harry Potter* ; *La Peste* à retirer (espace adhérent au niveau 3) |
 
 ### Données de démonstration
 
@@ -54,11 +54,19 @@ Un guide d'installation complet (`INSTALL.md`) sera fourni au niveau 5.
 
 | Niveau | Thème | État |
 |---|---|---|
-| 1 | Modéliser | 🟡 En cours : entités, contraintes, migrations et données de démonstration faites ; back-office à venir |
+| 1 | Modéliser | ✅ Fait : 17 entités, contraintes en base, migrations, données de démonstration réelles et cohérentes, back-office EasyAdmin (connexion, rôles) |
 | 2 | Faire respecter les règles | ⚪ À faire |
 | 3 | En faire un produit | ⚪ À faire |
 | 4 | S'ouvrir au monde (Open Library) | ⚪ À faire |
 | 5 | Livrer (Docker + INSTALL.md) | 🟡 Environnement Docker en place depuis le premier jour ; INSTALL.md à venir |
+
+## Back-office
+
+EasyAdmin, sur `/admin`, réservé aux bibliothécaires et aux administrateurs :
+- **catalogue** : œuvres, éditions (couverture, qualité de notice), exemplaires, contributeurs, avec recherche et filtres (statut, site, langue, type) ;
+- **adhérents et formules** : la création d'un adhérent crée aussi son compte de connexion ;
+- **circulation en consultation seule** (prêts avec l'état « en retard de N jours », réservations, transferts, pénalités). Elle ne se modifie qu'au travers des règles métier (niveau 2) ;
+- le statut d'un exemplaire n'est jamais saisi à la main, et rien n'est supprimé physiquement (voir `docs/DECISIONS.md`).
 
 ## Documentation
 

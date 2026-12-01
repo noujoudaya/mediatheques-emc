@@ -43,6 +43,20 @@ Pendant un transfert, `Copy.site` reste le **site de départ**. Il ne devient le
 ## 2026-12-01 — Historique de circulation simulé
 Les fixtures ne tirent pas les statuts au hasard. Elles construisent pour chaque exemplaire une chronologie (historique, puis présent) qui respecte, à la date de chaque événement, les règles de ce journal : quotas, blocage à partir de 20 MAD d'impayés, abonnement valide, pas de prolongation si une réservation attend, mise de côté de 5 jours, pénalité de retard égale au nombre de jours de retard multiplié par le tarif, et plafonnée. 26 invariants sont vérifiés par `tests/DataFixtures/FixturesConsistencyTest.php`.
 
+## 2026-12-01 — Authentification : formulaire de connexion natif de Symfony
+**Choix : `form_login`, l'authentificateur intégré à Symfony, avec session.** Pas d'authentificateur personnalisé ni de jetons JWT.
+- L'application est rendue côté serveur (Twig). Une session avec cookie est le mécanisme naturel, et une API sans état (JWT) n'apporterait rien ici.
+- `form_login` gère la vérification du mot de passe, le CSRF, la redirection vers la page demandée et le message d'erreur. Écrire un authentificateur à la main ajouterait du code à maintenir sans bénéfice.
+- Protections ajoutées : limitation à 5 tentatives par minute (`login_throttling`), mots de passe hachés (`auto`, c'est-à-dire bcrypt ou argon2), CSRF sans état (vérification de l'en-tête `Origin` : configuration par défaut de Symfony 7.4).
+- Rôles : `ROLE_ADMIN` hérite de `ROLE_LIBRARIAN`, qui hérite de `ROLE_USER` ; `ROLE_MEMBER` hérite de `ROLE_USER`. `/admin` exige `ROLE_LIBRARIAN`, à deux niveaux : `access_control` et `#[IsGranted]` sur chaque contrôleur. Un test par mutation a montré que l'attribut posé sur le seul tableau de bord ne protège pas les pages CRUD d'EasyAdmin 5.
+
+## 2026-12-01 — Back-office : ce qui se modifie, et où
+- **Circulation en consultation seule** (prêts, réservations, transferts, pénalités). Ces données ne changeront qu'au travers des services métier, qui appliquent les règles dans une transaction.
+- **Statut et site d'un exemplaire non modifiables à la main.** Ils découlent des prêts, des retours et des transferts. Le site et l'édition sont choisis à la création, puis figés.
+- **Pas de suppression physique**, quelle que soit l'entité. Elle casserait l'historique (prêts, statistiques) ou serait refusée par les clés étrangères. Un exemplaire sort de la circulation par son statut (perdu, abîmé).
+- **Sites et formules** : consultables par les bibliothécaires, modifiables par l'administrateur seul, car les formules fixent les règles de prêt.
+- **Adhérent créé au back-office** : son compte de connexion est créé en même temps, avec un mot de passe aléatoire que personne ne connaît. Il ne peut pas se connecter tant qu'un mot de passe ne lui a pas été attribué. La procédure de première connexion ou de réinitialisation n'est pas prévue dans le périmètre du challenge.
+
 ---
 
 ## Questions à trancher
