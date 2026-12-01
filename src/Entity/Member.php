@@ -24,9 +24,10 @@ class Member
     private ?int $id = null;
 
     /** Côté propriétaire de la relation 1–1 : la colonne user_id (unique) est ici. */
-    #[ORM\OneToOne]
+    #[ORM\OneToOne(cascade: ['persist'])] // le compte est créé en même temps que l'adhérent
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
+    #[Assert\Valid] // valide aussi le compte (e-mail unique et bien formé)
     private ?User $user = null;
 
     #[ORM\ManyToOne]

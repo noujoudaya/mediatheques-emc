@@ -86,6 +86,10 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CopyCrudController::class, 'Exemplaires', 'fa fa-barcode');
         yield MenuItem::linkTo(ContributorCrudController::class, 'Contributeurs', 'fa fa-user-pen');
 
+        yield MenuItem::section('Adhérents');
+        yield MenuItem::linkTo(MemberCrudController::class, 'Adhérents', 'fa fa-id-card');
+        yield MenuItem::linkTo(MembershipPlanCrudController::class, 'Formules', 'fa fa-tags');
+
         yield MenuItem::section('Réseau');
         yield MenuItem::linkTo(SiteCrudController::class, 'Sites', 'fa fa-building');
 
