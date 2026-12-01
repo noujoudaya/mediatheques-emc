@@ -1,0 +1,6 @@
+{# Vignette de couverture (URL Open Library) dans les listes du back-office. #}
+{% if field.value %}
+    <img src="{{ field.value }}" alt="Couverture" loading="lazy" style="height: 56px; width: auto; border-radius: 2px;">
+{% else %}
+    <span class="text-muted">—</span>
+{% endif %}

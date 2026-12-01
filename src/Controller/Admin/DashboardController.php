@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Enum\CopyStatus;
+use App\Enum\ReservationStatus;
+use App\Repository\CopyRepository;
+use App\Repository\LoanRepository;
+use App\Repository\PenaltyRepository;
+use App\Repository\ReservationRepository;
+use App\Repository\TransferRepository;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use Symfony\Component\Clock\ClockInterface;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+/**
+ * Back-office (/admin). L'accès est déjà filtré par access_control (security.yaml) ;
+ * #[IsGranted] le redit au plus près du code (défense en profondeur).
+ */
+#[AdminDashboard(routePath: '/admin', routeName: 'admin')]
+#[IsGranted('ROLE_LIBRARIAN')]
+class DashboardController extends AbstractDashboardController
+{
+    public function __construct(
+        private readonly CopyRepository $copies,
+        private readonly LoanRepository $loans,
+        private readonly ReservationRepository $reservations,
+        private readonly TransferRepository $transfers,
+        private readonly PenaltyRepository $penalties,
+        private readonly ClockInterface $clock,
+    ) {
+    }
+
+    public function index(): Response
+    {
+        return $this->render('admin/dashboard.html.twig', [
+            'copiesByStatus' => $this->copies->countByStatus(),
+            'copyStatuses' => CopyStatus::cases(),
+            'openLoans' => $this->loans->countOpen(),
+            'overdueLoans' => $this->loans->countOverdue($this->clock->now()),
+            'waitingReservations' => $this->reservations->countByStatus(ReservationStatus::WAITING),
+            'readyReservations' => $this->reservations->countByStatus(ReservationStatus::READY),
+            'inTransit' => $this->transfers->countInTransit(),
+            'unpaidCents' => $this->penalties->sumUnpaidCents(),
+        ]);
+    }
+
+    public function configureDashboard(): Dashboard
+    {
+        return Dashboard::new()
+            ->setTitle('📚 Médiathèques <small>back-office</small>')
+            ->setLocales(['fr']);
+    }
+
+    /** Réglages communs à tous les écrans CRUD. */
+    public function configureCrud(): Crud
+    {
+        return Crud::new()
+            ->setDateFormat('dd/MM/yyyy')
+            ->setDateTimeFormat('dd/MM/yyyy HH:mm')
+            ->setPaginatorPageSize(30)
+            ->showEntityActionsInlined();
+    }
+
+    /** Pas de suppression physique : elle casserait l'historique (prêts, pénalités...). */
+    public function configureActions(): Actions
+    {
+        return parent::configureActions()
+            ->disable(Action::DELETE, Action::BATCH_DELETE);
+    }
+
+    public function configureMenuItems(): iterable
+    {
+        yield MenuItem::linkToDashboard('Tableau de bord', 'fa fa-gauge');
+
+        yield MenuItem::section('Catalogue');
+        yield MenuItem::linkTo(WorkCrudController::class, 'Œuvres', 'fa fa-book');
+        yield MenuItem::linkTo(EditionCrudController::class, 'Éditions', 'fa fa-book-open');
+        yield MenuItem::linkTo(CopyCrudController::class, 'Exemplaires', 'fa fa-barcode');
+        yield MenuItem::linkTo(ContributorCrudController::class, 'Contributeurs', 'fa fa-user-pen');
+
+        yield MenuItem::section('Réseau');
+        yield MenuItem::linkTo(SiteCrudController::class, 'Sites', 'fa fa-building');
+
+        yield MenuItem::section();
+        yield MenuItem::linkToRoute('Site public', 'fa fa-house', 'app_home');
+    }
+}

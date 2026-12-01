@@ -2,8 +2,11 @@
 
 namespace App\Enum;
 
+use Symfony\Contracts\Translation\TranslatableInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
 /** Cycle de vie d'une réservation (voir docs/MODELE.md § Cycles de vie). */
-enum ReservationStatus: string
+enum ReservationStatus: string implements TranslatableInterface
 {
     case WAITING = 'WAITING';
     case READY = 'READY';
@@ -26,5 +29,11 @@ enum ReservationStatus: string
             self::CANCELLED => 'Annulée',
             self::EXPIRED => 'Expirée',
         };
+    }
+
+    /** Libellé français affiché par Symfony (formulaires, EasyAdmin, filtre Twig |trans). */
+    public function trans(TranslatorInterface $translator, ?string $locale = null): string
+    {
+        return $this->label();
     }
 }

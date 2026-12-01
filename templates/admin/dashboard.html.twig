@@ -1,0 +1,35 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+    <div class="row g-3 mb-4">
+        {% for card in [
+            {label: 'Prêts en cours', value: openLoans, color: 'primary'},
+            {label: 'Prêts en retard', value: overdueLoans, color: 'danger'},
+            {label: 'Réservations en attente', value: waitingReservations, color: 'warning'},
+            {label: 'Documents à retirer', value: readyReservations, color: 'info'},
+            {label: 'Exemplaires en transit', value: inTransit, color: 'secondary'},
+            {label: 'Pénalités impayées', value: (unpaidCents / 100)|number_format(2, ',', ' ') ~ ' MAD', color: 'dark'},
+        ] %}
+            <div class="col-6 col-lg-4 col-xl-2">
+                <div class="card border-{{ card.color }} h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">{{ card.label }}</div>
+                        <div class="fs-3 fw-bold text-{{ card.color }}">{{ card.value }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h2 class="h5">Exemplaires par statut</h2>
+    <table class="table table-sm w-auto">
+        <tbody>
+        {% for status in copyStatuses %}
+            <tr><td>{{ status|trans }}</td><td class="text-end fw-bold">{{ copiesByStatus[status.value] ?? 0 }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-muted small">La circulation est en consultation seule : prêts, retours, réservations et transferts passent par les écrans métier.</p>
+{% endblock %}

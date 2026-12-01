@@ -118,6 +118,12 @@ class Work
         return $this;
     }
 
+    /** Auteurs ou réalisateurs dans l'ordre de citation, pour l'affichage. */
+    public function getAuthorsLabel(): string
+    {
+        return implode(', ', $this->contributions->map(fn (WorkContribution $c) => $c->getContributor()?->getFullName())->toArray());
+    }
+
     public function __toString(): string
     {
         return (string) $this->title;

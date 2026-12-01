@@ -2,8 +2,11 @@
 
 namespace App\Enum;
 
+use Symfony\Contracts\Translation\TranslatableInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
 /** Cycle de vie d'un exemplaire (voir docs/MODELE.md § Cycles de vie). */
-enum CopyStatus: string
+enum CopyStatus: string implements TranslatableInterface
 {
     case AVAILABLE = 'AVAILABLE';
     case ON_LOAN = 'ON_LOAN';
@@ -22,5 +25,11 @@ enum CopyStatus: string
             self::LOST => 'Perdu',
             self::DAMAGED => 'Abîmé',
         };
+    }
+
+    /** Libellé français affiché par Symfony (formulaires, EasyAdmin, filtre Twig |trans). */
+    public function trans(TranslatorInterface $translator, ?string $locale = null): string
+    {
+        return $this->label();
     }
 }

@@ -15,4 +15,11 @@ class PenaltyRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Penalty::class);
     }
+
+    /** Total des pénalités impayées, en centimes. */
+    public function sumUnpaidCents(): int
+    {
+        return (int) $this->createQueryBuilder('p')->select('COALESCE(SUM(p.amountCents), 0)')
+            ->where('p.paidAt IS NULL')->getQuery()->getSingleScalarResult();
+    }
 }
