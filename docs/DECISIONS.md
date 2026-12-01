@@ -15,6 +15,14 @@ J'ai lu les quatre sujets en entier avant de choisir. Le sujet 4 me permet de li
 - Règles métier dans des services dédiés, testées avec une horloge injectée (`ClockInterface` / `MockClock`) pour tester les retards sans attendre.
 - Back-office avec EasyAdmin, pour consacrer le temps aux règles et au produit.
 
+## 2026-12-01 — Implémentation du modèle : trois champs ajoutés
+En codant les entités, trois champs absents du diagramme initial se sont révélés nécessaires. Ils sont ajoutés à `docs/MODELE.md` :
+- `Reservation.pickupSite` : la réponse à la question 2 suppose que l'adhérent choisit son site de retrait. Il faut donc le stocker.
+- `Transfer.fromSite` et `Transfer.toSite` : un transfert de rééquilibrage n'a pas de réservation dont on pourrait déduire la destination. L'origine sert à l'historique.
+- `Transfer.status` prend deux valeurs : `IN_TRANSIT` (envoi immédiat) et `RECEIVED`.
+
+`Loan.activeCopyId` est mappé côté Doctrine comme une relation vers `Copy` (et non comme un simple entier). La colonne et l'index unique sont identiques en base. Doctrine renseigne la valeur au moment de l'INSERT, ce qui évite d'avoir à connaître l'identifiant de l'exemplaire à l'avance, et la colonne gagne une clé étrangère.
+
 ---
 
 ## Questions à trancher

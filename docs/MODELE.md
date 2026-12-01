@@ -25,8 +25,10 @@ erDiagram
     MEMBER ||--o{ RESERVATION : ""
     EDITION ||--o{ RESERVATION : "file d'attente"
     COPY |o--o{ RESERVATION : "exemplaire attribué"
+    SITE ||--o{ RESERVATION : "site de retrait"
     COPY ||--o{ TRANSFER : ""
     RESERVATION |o--o{ TRANSFER : "motive"
+    SITE ||--o{ TRANSFER : "site de départ / d'arrivée"
     MEMBER ||--o{ PENALTY : ""
     LOAN |o--o{ PENALTY : "origine"
 
@@ -42,7 +44,7 @@ erDiagram
     MEMBER { int id string cardNumber "unique" string firstName string lastName date membershipEndsAt string status }
     LOAN { int id datetime loanedAt datetime dueAt datetime returnedAt int renewalCount int activeCopyId "unique, NULL si rendu" }
     RESERVATION { int id string status datetime createdAt datetime readyAt datetime holdUntil string activeKey "unique, NULL si clôturée" }
-    TRANSFER { int id string reason "RESERVATION REBALANCE" string status datetime sentAt datetime receivedAt }
+    TRANSFER { int id string reason "RESERVATION REBALANCE" string status "IN_TRANSIT RECEIVED" datetime sentAt datetime receivedAt }
     PENALTY { int id string type "LATE LOST DAMAGED" int amountCents datetime createdAt datetime paidAt }
 ```
 
@@ -77,11 +79,12 @@ stateDiagram-v2
 | Œuvre / Édition / Exemplaire séparés | Deux éditions d'un même roman sont la même œuvre, mais pas le même objet. Cette séparation permet les statistiques par œuvre et la réservation par édition (voir DECISIONS). |
 | Contributeurs dans deux tables de liaison avec un `role` et une `position` | L'auteur appartient à l'œuvre. Le traducteur et l'illustrateur appartiennent à l'édition. `position` garde l'ordre d'affichage des auteurs multiples. |
 | La réservation porte sur l'**Édition** | Un adhérent qui veut la traduction française ne veut pas recevoir l'original anglais. |
-| `Loan.activeCopyId` UNIQUE, NULL une fois rendu | MySQL n'a pas d'index unique partiel. Cette colonne garantit **au niveau de la base** qu'un exemplaire n'a qu'un seul prêt ouvert. |
+| `Loan.activeCopyId` UNIQUE, NULL une fois rendu | MySQL n'a pas d'index unique partiel. Cette colonne garantit **au niveau de la base** qu'un exemplaire n'a qu'un seul prêt ouvert. Côté Doctrine, elle est mappée comme une relation `activeCopy` vers `Copy` (colonne `active_copy_id`), synchronisée par `setCopy()` et `setReturnedAt()`. |
 | `Reservation.activeKey` UNIQUE (`memberId-editionId`), NULL une fois clôturée | Même technique : un adhérent ne peut pas réserver deux fois la même notice. |
 | Statuts en enums PHP « backed » | Les valeurs restent lisibles en base et sûres côté code. |
 | Montants en centimes (entier) | Pas d'erreur d'arrondi due aux flottants. |
 | `Edition.dataStatus` + `olid` | Traçabilité des imports Open Library. Une fiche incomplète reste marquée « à vérifier ». |
+| `Reservation.pickupSite`, `Transfer.fromSite` / `toSite` | Le site de retrait est choisi par l'adhérent (DECISIONS, question 2). Un transfert a besoin d'une origine et d'une destination, en particulier pour un rééquilibrage qui ne dépend d'aucune réservation. |
 | `User` séparé de `Member` | Les bibliothécaires et les administrateurs ont un compte sans être adhérents. |
 
 ## Concurrence
