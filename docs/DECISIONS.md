@@ -23,6 +23,14 @@ En codant les entités, trois champs absents du diagramme initial se sont révé
 
 `Loan.activeCopyId` est mappé côté Doctrine comme une relation vers `Copy` (et non comme un simple entier). La colonne et l'index unique sont identiques en base. Doctrine renseigne la valeur au moment de l'INSERT, ce qui évite d'avoir à connaître l'identifiant de l'exemplaire à l'avance, et la colonne gagne une clé étrangère.
 
+## 2026-12-01 — Données de démonstration : un catalogue réel
+- **61 œuvres choisies à la main** (`tools/catalogue/works.php`) : littérature française, marocaine et maghrébine, arabe et mondiale en traduction, bandes dessinées et DVD. Les titres, auteurs et résumés sont saisis à la main.
+- **293 éditions, dont 283 avec un ISBN réel.** Elles proviennent d'Open Library (`tools/catalogue/build.php`, exécuté une fois). Le résultat est versionné dans `src/DataFixtures/data/catalogue.json`, et les fixtures se chargent donc sans réseau. Aucun ISBN n'a été écrit de mémoire, pour éviter les ISBN plausibles mais faux. Le seul ISBN ajouté à la main (édition illustrée de Harry Potter) est vérifié par le script.
+- Filtrage du bruit d'Open Library : auto-édition (préfixe 979-8, « Independently Published »), éditeurs inconnus, sommes de contrôle invalides. Les doublons d'œuvres sont fusionnés. La langue est déduite de l'éditeur quand elle manque.
+- Traducteurs et illustrateurs : lus dans les données d'Open Library. Trois traductions françaises sont saisies à la main parce qu'elles sont uniques et connues : Ben Jelloun pour *Le Pain nu*, Durand pour *Cent ans de solitude*, Ménard pour *Harry Potter*.
+- **Les DVD n'ont pas d'ISBN** (ils utilisent un code EAN) : `isbn = NULL`. Pour un DVD, l'année de l'édition est celle de la sortie du film, et l'éditeur n'est renseigné que s'il est connu avec certitude.
+- L'objectif d'environ 300 éditions est presque atteint (293) sans données inventées. Les titres marocains récents ont peu d'éditions référencées sur Open Library.
+
 ---
 
 ## Questions à trancher

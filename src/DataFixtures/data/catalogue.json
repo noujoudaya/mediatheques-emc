@@ -1,0 +1,3793 @@
+[
+    {
+        "title": "L'Étranger",
+        "type": "BOOK",
+        "authors": [
+            "Albert Camus"
+        ],
+        "summary": "Meursault, employé de bureau à Alger, tue un homme sur une plage et assiste, indifférent, à son propre procès.",
+        "popularity": 5,
+        "olWork": "/works/OL1230613W",
+        "editions": [
+            {
+                "isbn": "9782070360024",
+                "publisher": "Gallimard",
+                "year": 1984,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15166217-M.jpg",
+                "olid": "OL59879604M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070306022",
+                "publisher": "Folioplus Classiques",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8349199-M.jpg",
+                "olid": "OL22157787M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070393718",
+                "publisher": "Gallimard",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/968188-M.jpg",
+                "olid": "OL8838887M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070385751",
+                "publisher": "Gallimard-Jeunesse",
+                "year": 1992,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/967976-M.jpg",
+                "olid": "OL8838683M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070212002",
+                "publisher": "Gallimard",
+                "year": 1989,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/966047-M.jpg",
+                "olid": "OL8837133M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782754807685",
+                "publisher": "Futuropolis",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL44661561M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781439570999",
+                "publisher": "Vintage International",
+                "year": 1989,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15270408-M.jpg",
+                "olid": "OL62698554M",
+                "translators": [
+                    "Matthew Ward"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780307827661",
+                "publisher": "Vintage International",
+                "year": 2012,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14625750-M.jpg",
+                "olid": "OL48213578M",
+                "translators": [
+                    "Matthew Ward"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "La Peste",
+        "type": "BOOK",
+        "authors": [
+            "Albert Camus"
+        ],
+        "summary": "À Oran, une épidémie de peste enferme la ville ; le docteur Rieux et ses compagnons luttent contre le fléau.",
+        "popularity": 3,
+        "olWork": "/works/OL1230715W",
+        "editions": [
+            {
+                "isbn": "9782070360420",
+                "publisher": "Gallimard",
+                "year": 2022,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14831798-M.jpg",
+                "olid": "OL57381038M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070212033",
+                "publisher": "Gallimard",
+                "year": 1984,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/966048-M.jpg",
+                "olid": "OL8837134M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070394388",
+                "publisher": "Gallimard",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14433334-M.jpg",
+                "olid": "OL8838918M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782701161662",
+                "publisher": "Gallimard",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10394647-M.jpg",
+                "olid": "OL29535289M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070383528",
+                "publisher": "Gallimard French",
+                "year": null,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/967888-M.jpg",
+                "olid": "OL8838594M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070349579",
+                "publisher": "Gallimard",
+                "year": 2008,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL43980654M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140180206",
+                "publisher": "Penguin Books",
+                "year": 1970,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12727459-M.jpg",
+                "olid": "OL7349514M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780394712581",
+                "publisher": "Vintage Books",
+                "year": 1972,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12726764-M.jpg",
+                "olid": "OL7462088M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Petit Prince",
+        "type": "BOOK",
+        "authors": [
+            "Antoine de Saint-Exupéry"
+        ],
+        "summary": "Un aviateur en panne dans le désert rencontre un petit prince venu d'une autre planète.",
+        "popularity": 5,
+        "olWork": "/works/OL10263W",
+        "editions": [
+            {
+                "isbn": "9782075155540",
+                "publisher": "Gallimard",
+                "year": 2022,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15133832-M.jpg",
+                "olid": "OL60495966M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070581054",
+                "publisher": "Gallimard-Jeunesse",
+                "year": 1993,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/969589-M.jpg",
+                "olid": "OL8840294M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070408504",
+                "publisher": "Gallimard",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/968531-M.jpg",
+                "olid": "OL8839231M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070537624",
+                "publisher": "Gallimard Jeunesse",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/969479-M.jpg",
+                "olid": "OL8840159M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070541935",
+                "publisher": "Gallimard",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/969497-M.jpg",
+                "olid": "OL8840187M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070516452",
+                "publisher": "Gallimard Jeunesse",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/969305-M.jpg",
+                "olid": "OL8840008M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781101908280",
+                "publisher": "Knopf Doubleday Publishing Group",
+                "year": 2020,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13571621-M.jpg",
+                "olid": "OL29853672M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780241560303",
+                "publisher": "Penguin Books, Limited",
+                "year": 2023,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13813212-M.jpg",
+                "olid": "OL38016296M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Les Misérables",
+        "type": "BOOK",
+        "authors": [
+            "Victor Hugo"
+        ],
+        "summary": "Le destin de Jean Valjean, ancien forçat en quête de rédemption, dans la France du XIXe siècle.",
+        "popularity": 3,
+        "olWork": "/works/OL1063588W",
+        "editions": [
+            {
+                "isbn": "9782848300443",
+                "publisher": "Flammarion",
+                "year": 1934,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10693181-M.jpg",
+                "olid": "OL32026797M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140624151",
+                "publisher": "Non Basic Stock Line",
+                "year": 2007,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10287752-M.jpg",
+                "olid": "OL28339163M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782011682154",
+                "publisher": "Hachette",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3066613-M.jpg",
+                "olid": "OL12382844M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070102648",
+                "publisher": "Gallimard",
+                "year": 1992,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15253779-M.jpg",
+                "olid": "OL14799386M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253096337",
+                "publisher": "Livre de Poche",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/977077-M.jpg",
+                "olid": "OL8887949M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070409235",
+                "publisher": "Gallimard-Jeunesse",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/968567-M.jpg",
+                "olid": "OL8839266M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780141392608",
+                "publisher": "Penguin Books",
+                "year": 2013,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12722874-M.jpg",
+                "olid": "OL34474289M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780241248744",
+                "publisher": "Penguin Books, Limited",
+                "year": 2015,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12584939-M.jpg",
+                "olid": "OL34629166M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Madame Bovary",
+        "type": "BOOK",
+        "authors": [
+            "Gustave Flaubert"
+        ],
+        "summary": "Emma, épouse d'un médecin de campagne, se perd dans ses rêves romanesques et ses dettes.",
+        "popularity": 1,
+        "olWork": "/works/OL893707W",
+        "editions": [
+            {
+                "isbn": "9782701161518",
+                "publisher": "Belin Education",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13769596-M.jpg",
+                "olid": "OL47305120M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9788875925963",
+                "publisher": "Garnier-Flammarion",
+                "year": 1966,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL45924917M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782812415043",
+                "publisher": "Classiques Garnier",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL51080948M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780828897488",
+                "publisher": "Le Livre De Poche",
+                "year": 1961,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL43283837M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9783150091425",
+                "publisher": "Philipp Reclam jun Verlag GmbH",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15233688-M.jpg",
+                "olid": "OL42858621M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780585363950",
+                "publisher": "Oxford University Press",
+                "year": 1998,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL45471369M",
+                "translators": [
+                    "Gerard Hopkins"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780451513656",
+                "publisher": "Penguin Publishing Group",
+                "year": 1964,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL44198075M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781508442387",
+                "publisher": "FB Editions",
+                "year": 2015,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL56633339M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Germinal",
+        "type": "BOOK",
+        "authors": [
+            "Émile Zola"
+        ],
+        "summary": "Étienne Lantier découvre la vie des mineurs du Nord et mène une grève qui tourne au drame.",
+        "popularity": 2,
+        "olWork": "/works/OL118986W",
+        "editions": [
+            {
+                "isbn": "9782253004226",
+                "publisher": "Livre de Poche",
+                "year": 1971,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/976562-M.jpg",
+                "olid": "OL8887152M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020199551",
+                "publisher": "Seuil",
+                "year": 1997,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3069883-M.jpg",
+                "olid": "OL12386441M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080721235",
+                "publisher": "Flammarion",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/971617-M.jpg",
+                "olid": "OL8842049M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080710727",
+                "publisher": "Flammarion",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2140542-M.jpg",
+                "olid": "OL9873148M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782010209925",
+                "publisher": "Hachette",
+                "year": 1993,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3065659-M.jpg",
+                "olid": "OL12381749M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266082624",
+                "publisher": "Pocket",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13993929-M.jpg",
+                "olid": "OL22471407M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140238549",
+                "publisher": "Penguin",
+                "year": 1994,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10379958-M.jpg",
+                "olid": "OL22838317M",
+                "translators": [
+                    "Leonard Tancock"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780192837028",
+                "publisher": "Oxford University Press",
+                "year": 1998,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/119446-M.jpg",
+                "olid": "OL478567M",
+                "translators": [
+                    "Peter Collier"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Comte de Monte-Cristo",
+        "type": "BOOK",
+        "authors": [
+            "Alexandre Dumas"
+        ],
+        "summary": "Edmond Dantès, emprisonné à tort au château d'If, s'évade et prépare patiemment sa vengeance.",
+        "popularity": 3,
+        "olWork": "/works/OL36287W",
+        "editions": [
+            {
+                "isbn": "9782012685970",
+                "publisher": "Hachette Livre - BNF",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10516768-M.jpg",
+                "olid": "OL31410892M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080720863",
+                "publisher": "Flammarion",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3080801-M.jpg",
+                "olid": "OL12399812M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070405923",
+                "publisher": "Gallimard",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15253794-M.jpg",
+                "olid": "OL18532106M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070580064",
+                "publisher": "Gallimard",
+                "year": 1978,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/969587-M.jpg",
+                "olid": "OL8840292M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782258050198",
+                "publisher": "Editions Flammarion",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/978066-M.jpg",
+                "olid": "OL8888756M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9791041416653",
+                "publisher": "Points",
+                "year": 2024,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15166258-M.jpg",
+                "olid": "OL61213746M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780439574297",
+                "publisher": "Scholastic Inc",
+                "year": 2004,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14565065-M.jpg",
+                "olid": "OL25985047M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780199219650",
+                "publisher": "Oxford University Press, USA",
+                "year": 2008,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2333812-M.jpg",
+                "olid": "OL10145854M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Vingt mille lieues sous les mers",
+        "type": "BOOK",
+        "authors": [
+            "Jules Verne"
+        ],
+        "summary": "Le professeur Aronnax, prisonnier du capitaine Nemo, explore les océans à bord du Nautilus.",
+        "popularity": 3,
+        "olWork": "/works/OL1099280W",
+        "editions": [
+            {
+                "isbn": "9783595550785",
+                "publisher": "Hachette",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3239062-M.jpg",
+                "olid": "OL12820418M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070514328",
+                "publisher": "Gallimard Education",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3076817-M.jpg",
+                "olid": "OL12395418M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070514335",
+                "publisher": "Gallimard",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3076818-M.jpg",
+                "olid": "OL12395419M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266091770",
+                "publisher": "Pocket French",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/979999-M.jpg",
+                "olid": "OL8890096M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782011550781",
+                "publisher": "Hachette",
+                "year": 1996,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2132175-M.jpg",
+                "olid": "OL9443987M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780593081518",
+                "publisher": "Penguin Random House",
+                "year": 1920,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13335348-M.jpg",
+                "olid": "OL29487599M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780717286768",
+                "publisher": "Scholastic Inc",
+                "year": 2005,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10726202-M.jpg",
+                "olid": "OL32074495M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782010164712",
+                "publisher": "Hachette",
+                "year": 1957,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22325846M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Candide",
+        "type": "BOOK",
+        "authors": [
+            "Voltaire"
+        ],
+        "summary": "Chassé du château, Candide parcourt le monde et met à l'épreuve l'optimisme de son maître Pangloss.",
+        "popularity": 2,
+        "olWork": "/works/OL100672W",
+        "editions": [
+            {
+                "isbn": "9782070466634",
+                "publisher": "Gallimard - Educa",
+                "year": 2015,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11213270-M.jpg",
+                "olid": "OL32570237M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266296069",
+                "publisher": "Pocket",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11195323-M.jpg",
+                "olid": "OL32547801M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782012815360",
+                "publisher": "Hachette éducation",
+                "year": 2013,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10737280-M.jpg",
+                "olid": "OL32083598M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266147118",
+                "publisher": "Pocket",
+                "year": 2004,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11334723-M.jpg",
+                "olid": "OL32708165M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782011685490",
+                "publisher": "Hachette Education",
+                "year": 2003,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12736141-M.jpg",
+                "olid": "OL8833508M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782081416185",
+                "publisher": "Flammarion",
+                "year": 2017,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL43707113M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140455106",
+                "publisher": "Penguin Books",
+                "year": 2005,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12736203-M.jpg",
+                "olid": "OL26113661M",
+                "translators": [
+                    "Theo Cuffe"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780147711892",
+                "publisher": "Penguin Publishing Group",
+                "year": 1997,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL44262628M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Bonjour tristesse",
+        "type": "BOOK",
+        "authors": [
+            "Françoise Sagan"
+        ],
+        "summary": "Un été sur la Côte d'Azur : Cécile, dix-sept ans, manœuvre pour écarter la future épouse de son père.",
+        "popularity": 2,
+        "olWork": "/works/OL584333W",
+        "editions": [
+            {
+                "isbn": "9782266344258",
+                "publisher": "Julliard",
+                "year": 2024,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14647541-M.jpg",
+                "olid": "OL52731584M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266127745",
+                "publisher": "Julliard",
+                "year": 1954,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10724448-M.jpg",
+                "olid": "OL20173467M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782260015048",
+                "publisher": "Julliard",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3105341-M.jpg",
+                "olid": "OL12507607M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266038232",
+                "publisher": "Julliard",
+                "year": 1991,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/5343935-M.jpg",
+                "olid": "OL16589635M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266010740",
+                "publisher": "Presses Pocket",
+                "year": 1981,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13215738-M.jpg",
+                "olid": "OL17848880M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253004295",
+                "publisher": "R. Julliard",
+                "year": 1954,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15103349-M.jpg",
+                "olid": "OL13533921M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780061440793",
+                "publisher": "Harper Perennial Modern Classics",
+                "year": 2008,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14605496-M.jpg",
+                "olid": "OL9952726M",
+                "translators": [
+                    "Irene Ash"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140011920",
+                "publisher": "Penguin",
+                "year": 1971,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11597470-M.jpg",
+                "olid": "OL18515007M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Élégance du hérisson",
+        "type": "BOOK",
+        "authors": [
+            "Muriel Barbery"
+        ],
+        "summary": "Dans un immeuble bourgeois parisien, une concierge érudite et une adolescente surdouée se découvrent.",
+        "popularity": 3,
+        "olWork": "/works/OL13351632W",
+        "editions": [
+            {
+                "isbn": "9782070780938",
+                "publisher": "Gallimard",
+                "year": 2006,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15146011-M.jpg",
+                "olid": "OL21305973M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070464326",
+                "publisher": "Gallimard",
+                "year": 2015,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12462568-M.jpg",
+                "olid": "OL35725139M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Petit Nicolas",
+        "type": "BOOK",
+        "authors": [
+            "René Goscinny"
+        ],
+        "summary": "Les aventures drôles et tendres d'un écolier et de ses copains, racontées à hauteur d'enfant.",
+        "popularity": 4,
+        "olWork": "/works/OL2383558W",
+        "editions": [
+            {
+                "isbn": "9782075132930",
+                "publisher": "Gallimard Jeune",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13869725-M.jpg",
+                "olid": "OL47323324M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9782070580842",
+                "publisher": "Le livre de poche",
+                "year": 1970,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14324585-M.jpg",
+                "olid": "OL43008404M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9782070612765",
+                "publisher": "Gallimard",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3078496-M.jpg",
+                "olid": "OL12397220M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9782207254004",
+                "publisher": "Denoël",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/973677-M.jpg",
+                "olid": "OL8864549M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9782070547067",
+                "publisher": "Editions Gallimard",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2137613-M.jpg",
+                "olid": "OL9462135M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9782070364237",
+                "publisher": "Denoël",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15101859-M.jpg",
+                "olid": "OL17209409M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9780714845296",
+                "publisher": "Phaidon Press",
+                "year": 2005,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/454128-M.jpg",
+                "olid": "OL7831071M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            },
+            {
+                "isbn": "9780582360716",
+                "publisher": "Longman Publishing Group",
+                "year": 1967,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/381460-M.jpg",
+                "olid": "OL7880746M",
+                "translators": [],
+                "illustrators": [
+                    "Jean-Jacques Sempé"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Chanson douce",
+        "type": "BOOK",
+        "authors": [
+            "Leïla Slimani"
+        ],
+        "summary": "Prix Goncourt 2016. Une nounou en apparence parfaite, un drame annoncé dès la première page.",
+        "popularity": 4,
+        "olWork": "/works/OL20051787W",
+        "editions": [
+            {
+                "isbn": "9782072764929",
+                "publisher": "Gallimard",
+                "year": 2016,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12158159-M.jpg",
+                "olid": "OL35335966M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780143132172",
+                "publisher": "Penguin Books",
+                "year": 2018,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL26942099M",
+                "translators": [
+                    "Sam Taylor"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780571337538",
+                "publisher": "Faber And Faber",
+                "year": 2018,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10310771-M.jpg",
+                "olid": "OL28374179M",
+                "translators": [
+                    "Sam Taylor"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Écume des jours",
+        "type": "BOOK",
+        "authors": [
+            "Boris Vian"
+        ],
+        "summary": "Colin et Chloé s'aiment dans un Paris fantaisiste, jusqu'à ce qu'un nénuphar pousse dans le poumon de Chloé.",
+        "popularity": 2,
+        "olWork": "/works/OL708597W",
+        "editions": [
+            {
+                "isbn": "9782253183167",
+                "publisher": "Lgf",
+                "year": 2016,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12021155-M.jpg",
+                "olid": "OL34041720M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140030754",
+                "publisher": "Penguin",
+                "year": 1970,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13074031-M.jpg",
+                "olid": "OL17308727M",
+                "translators": [
+                    "Stanley Chapman"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782010139345",
+                "publisher": "Hachette",
+                "year": null,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL9863774M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782264009326",
+                "publisher": "Pauvert",
+                "year": 1978,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15255290-M.jpg",
+                "olid": "OL58914714M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782761656061",
+                "publisher": "Beauchemin",
+                "year": 2010,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10777063-M.jpg",
+                "olid": "OL32116741M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782729400743",
+                "publisher": "Rombaldi",
+                "year": 1971,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10668315-M.jpg",
+                "olid": "OL31997758M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253140870",
+                "publisher": "Librairie Generale Francaise",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7395866-M.jpg",
+                "olid": "OL8888101M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781846689772",
+                "publisher": "Serpent's Tail",
+                "year": 2013,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12209944-M.jpg",
+                "olid": "OL35367366M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Pain nu",
+        "type": "BOOK",
+        "authors": [
+            "Mohamed Choukri"
+        ],
+        "summary": "Récit autobiographique d'une enfance et d'une jeunesse dans la misère du Rif et de Tanger.",
+        "popularity": 4,
+        "olWork": "/works/OL8389393W",
+        "editions": [
+            {
+                "isbn": "9782020317207",
+                "publisher": "Editions du Seuil",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/964063-M.jpg",
+                "olid": "OL8834741M",
+                "translators": [
+                    "Tahar Ben Jelloun"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020059985",
+                "publisher": "Seuil",
+                "year": 1981,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/5516693-M.jpg",
+                "olid": "OL20113082M",
+                "translators": [
+                    "Tahar Ben Jelloun"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "La Nuit sacrée",
+        "type": "BOOK",
+        "authors": [
+            "Tahar Ben Jelloun"
+        ],
+        "summary": "Prix Goncourt 1987. Zahra, élevée comme un garçon, conquiert sa liberté de femme.",
+        "popularity": 3,
+        "olWork": "/works/OL456704W",
+        "editions": [
+            {
+                "isbn": "9782020255837",
+                "publisher": "Editions du Seuil",
+                "year": 1987,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/963869-M.jpg",
+                "olid": "OL8834560M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020097161",
+                "publisher": "Editions du Seuil",
+                "year": 1987,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/963418-M.jpg",
+                "olid": "OL2478849M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020107952",
+                "publisher": "Éditions du Seuil",
+                "year": 1987,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22645612M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782724238426",
+                "publisher": "France Loisirs",
+                "year": 1987,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL18331854M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Enfant de sable",
+        "type": "BOOK",
+        "authors": [
+            "Tahar Ben Jelloun"
+        ],
+        "summary": "Un père sans fils décide d'élever sa huitième fille comme un garçon : Ahmed.",
+        "popularity": 3,
+        "olWork": "/works/OL45766661W",
+        "editions": [
+            {
+                "isbn": "9782757847930",
+                "publisher": "Seuil",
+                "year": 2014,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL62296562M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Passé simple",
+        "type": "BOOK",
+        "authors": [
+            "Driss Chraïbi"
+        ],
+        "summary": "Driss Ferdi se révolte contre l'autorité de son père, le « Seigneur », dans le Maroc des années 1950.",
+        "popularity": 3,
+        "olWork": "/works/OL621966W",
+        "editions": [
+            {
+                "isbn": "9782070377282",
+                "publisher": "Denoël",
+                "year": 2006,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22257326M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "La Civilisation, ma Mère !...",
+        "type": "BOOK",
+        "authors": [
+            "Driss Chraïbi"
+        ],
+        "summary": "Deux fils racontent l'émancipation joyeuse de leur mère, qui découvre le monde moderne.",
+        "popularity": 2,
+        "olWork": "/works/OL621969W",
+        "editions": [
+            {
+                "isbn": "9782070379026",
+                "publisher": "Denoël",
+                "year": 1997,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12450101-M.jpg",
+                "olid": "OL15449763M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782207325063",
+                "publisher": "Denoël",
+                "year": 1983,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL20895584M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780885100071",
+                "publisher": "Editions Aquila",
+                "year": 1972,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL20895157M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Rêves de femmes",
+        "type": "BOOK",
+        "authors": [
+            "Fatima Mernissi"
+        ],
+        "summary": "Une enfance dans un harem de Fès dans les années 1940, entre frontières visibles et invisibles.",
+        "popularity": 3,
+        "olWork": "/works/OL1018826W",
+        "editions": [
+            {
+                "isbn": "9780201626490",
+                "publisher": "Addison-Wesley Pub Co",
+                "year": 1994,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/6635199-M.jpg",
+                "olid": "OL1428303M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780201489378",
+                "publisher": "Addison Wesley Publishing Company",
+                "year": 1995,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/134983-M.jpg",
+                "olid": "OL7407608M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Pays des autres",
+        "type": "BOOK",
+        "authors": [
+            "Leïla Slimani"
+        ],
+        "summary": "Mathilde, Alsacienne, épouse Amine et s'installe près de Meknès au lendemain de la guerre.",
+        "popularity": 3,
+        "olWork": "/works/OL24323516W",
+        "editions": [
+            {
+                "isbn": "9782072923470",
+                "publisher": "Folio",
+                "year": 2021,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13116437-M.jpg",
+                "olid": "OL44935543M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782072887994",
+                "publisher": "Gallimard",
+                "year": 2020,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15270694-M.jpg",
+                "olid": "OL32190751M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780143135975",
+                "publisher": "Penguin Books",
+                "year": 2021,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11093761-M.jpg",
+                "olid": "OL32433321M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780571361649",
+                "publisher": "Faber & Faber, Limited",
+                "year": 2021,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14754250-M.jpg",
+                "olid": "OL33904579M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Fond de la jarre",
+        "type": "BOOK",
+        "authors": [
+            "Abdellatif Laâbi"
+        ],
+        "summary": "Souvenirs d'enfance à Fès, dans la médina des années 1950.",
+        "popularity": 1,
+        "olWork": "/works/OL1021747W",
+        "editions": [
+            {
+                "isbn": "9782070765638",
+                "publisher": "Gallimard",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2138882-M.jpg",
+                "olid": "OL3641141M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Une année chez les Français",
+        "type": "BOOK",
+        "authors": [
+            "Fouad Laroui"
+        ],
+        "summary": "1969 : le petit Mehdi, enfant d'un village marocain, entre pensionnaire au lycée Lyautey de Casablanca.",
+        "popularity": 2,
+        "olWork": "/works/OL22416562W",
+        "editions": [
+            {
+                "isbn": "9782260018346",
+                "publisher": "Julliard",
+                "year": 2010,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14083232-M.jpg",
+                "olid": "OL30505113M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266218658",
+                "publisher": "Pocket",
+                "year": 2011,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13701596-M.jpg",
+                "olid": "OL47253636M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Jour du Roi",
+        "type": "BOOK",
+        "authors": [
+            "Abdellah Taïa"
+        ],
+        "summary": "Salé, années 1980 : l'amitié de deux adolescents de milieux opposés, à l'ombre de Hassan II.",
+        "popularity": 1,
+        "olWork": "/works/OL19946301W",
+        "editions": [
+            {
+                "isbn": "9782021002539",
+                "publisher": "Éditions du Seuil",
+                "year": 2010,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL27126705M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Nedjma",
+        "type": "BOOK",
+        "authors": [
+            "Kateb Yacine"
+        ],
+        "summary": "Quatre jeunes Algériens et une femme insaisissable, Nedjma, au cœur d'un roman fondateur.",
+        "popularity": 0,
+        "olWork": "/works/OL793980W",
+        "editions": [
+            {
+                "isbn": "9782020289474",
+                "publisher": "Points French",
+                "year": 1996,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/963958-M.jpg",
+                "olid": "OL8834645M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020057684",
+                "publisher": "Seuil",
+                "year": 1989,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22646625M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020041966",
+                "publisher": "Seuil",
+                "year": 1954,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL15219069M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780813913124",
+                "publisher": "University Press of Virginia",
+                "year": 1991,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7112857-M.jpg",
+                "olid": "OL1869729M",
+                "translators": [
+                    "Richard Howard"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Amour, la fantasia",
+        "type": "BOOK",
+        "authors": [
+            "Assia Djebar"
+        ],
+        "summary": "Entre autobiographie et histoire de la conquête de l'Algérie, la voix des femmes retrouvée.",
+        "popularity": 1,
+        "olWork": "/works/OL102372W",
+        "editions": [
+            {
+                "isbn": "9782253151272",
+                "publisher": "Livre de Poche",
+                "year": 1995,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/977648-M.jpg",
+                "olid": "OL8888326M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782908801316",
+                "publisher": "Éditions EDDIF",
+                "year": 1992,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL20811773M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782226077486",
+                "publisher": "A. Michel",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL14997273M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Impasse des deux palais",
+        "type": "BOOK",
+        "authors": [
+            "Naguib Mahfouz"
+        ],
+        "summary": "Premier volet de la Trilogie du Caire : la famille d'Ahmed Abd el-Gawwad, entre les deux guerres.",
+        "popularity": 2,
+        "olWork": "/works/OL1599742W",
+        "editions": [
+            {
+                "isbn": "9782253050919",
+                "publisher": "J.-C. Lattès",
+                "year": 2008,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10399710-M.jpg",
+                "olid": "OL8887624M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782709604208",
+                "publisher": "JC Lattès",
+                "year": 1989,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11651345-M.jpg",
+                "olid": "OL9560302M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780307947109",
+                "publisher": "Anchor Books",
+                "year": 2011,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15273304-M.jpg",
+                "olid": "OL25349614M",
+                "translators": [
+                    "William Maynard Hutchins",
+                    "Olive E Kenny"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780385264662",
+                "publisher": "Anchor Books",
+                "year": 1991,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14814261-M.jpg",
+                "olid": "OL18319018M",
+                "translators": [
+                    "William Maynard Hutchins",
+                    "Olive E. Kenny"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9789773163815",
+                "publisher": "Maktabat Miṣr",
+                "year": 1983,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": "OL45027682M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Saison de la migration vers le Nord",
+        "type": "BOOK",
+        "authors": [
+            "Tayeb Salih"
+        ],
+        "summary": "De retour au Soudan, un narrateur découvre le passé londonien du mystérieux Moustafa Saïd.",
+        "popularity": 1,
+        "olWork": "/works/OL2970107W",
+        "editions": [
+            {
+                "isbn": "9780435900663",
+                "publisher": "Heinemann",
+                "year": 1970,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8260723-M.jpg",
+                "olid": "OL18526588M",
+                "translators": [
+                    "Denys Johnson-Davies"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780435994044",
+                "publisher": "Heinemann Educational",
+                "year": 1976,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/5539818-M.jpg",
+                "olid": "OL15043434M",
+                "translators": [
+                    "D. Johnson-Davies"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Prophète",
+        "type": "BOOK",
+        "authors": [
+            "Khalil Gibran"
+        ],
+        "summary": "Avant de quitter la cité d'Orphalese, le prophète Almustafa partage sa sagesse sur l'amour, le travail, la mort.",
+        "popularity": 2,
+        "olWork": "/works/OL318900W",
+        "editions": [
+            {
+                "isbn": "9782070411658",
+                "publisher": "Gallimard",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10534334-M.jpg",
+                "olid": "OL31837098M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266294546",
+                "publisher": "Pocket",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14539587-M.jpg",
+                "olid": "OL49824964M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782226039224",
+                "publisher": "Albin Michel",
+                "year": 1992,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/975409-M.jpg",
+                "olid": "OL8885574M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782290313930",
+                "publisher": "J'ai lu",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2156267-M.jpg",
+                "olid": "OL9897661M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782742731954",
+                "publisher": "Actes Sud",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3129252-M.jpg",
+                "olid": "OL12600057M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782290040539",
+                "publisher": "J'ai lu",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/981739-M.jpg",
+                "olid": "OL8910557M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780394404271",
+                "publisher": "Knopf",
+                "year": 1966,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/4615761-M.jpg",
+                "olid": "OL7456668M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140195613",
+                "publisher": "Penguin Books",
+                "year": 1998,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/98345-M.jpg",
+                "olid": "OL9304815M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9789953260266",
+                "publisher": "Naufal",
+                "year": 2002,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": "OL15966963M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Cent ans de solitude",
+        "type": "BOOK",
+        "authors": [
+            "Gabriel García Márquez"
+        ],
+        "summary": "La saga des Buendía et du village de Macondo, sur sept générations.",
+        "popularity": 3,
+        "olWork": "/works/OL274505W",
+        "editions": [
+            {
+                "isbn": "9782020238113",
+                "publisher": "Editions du Seuil",
+                "year": null,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/963821-M.jpg",
+                "olid": "OL8834508M",
+                "translators": [
+                    "Claude Durand",
+                    "Carmen Durand"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780307474728",
+                "publisher": "Vintage Español",
+                "year": 2009,
+                "language": "es",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8065355-M.jpg",
+                "olid": "OL23535851M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020055826",
+                "publisher": "Seuil",
+                "year": 1980,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL20108390M",
+                "translators": [
+                    "Claude Durand",
+                    "Carmen Durand"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020015370",
+                "publisher": "Editions du Seuil",
+                "year": 1988,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22223737M",
+                "translators": [
+                    "Claude Durand",
+                    "Carmen Durand"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780141032436",
+                "publisher": "Penguin Books, Limited",
+                "year": 2007,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15272476-M.jpg",
+                "olid": "OL40355682M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780241972359",
+                "publisher": "Harper & Row, Publishers",
+                "year": 1970,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15215132-M.jpg",
+                "olid": "OL45606013M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780785949831",
+                "publisher": "French & European Pubns",
+                "year": 1995,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL8104160M",
+                "translators": [
+                    "Claude Durand",
+                    "Carmen Durand"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "1984",
+        "type": "BOOK",
+        "authors": [
+            "George Orwell"
+        ],
+        "summary": "Winston Smith, employé du Parti, tente de penser librement sous l'œil de Big Brother.",
+        "popularity": 4,
+        "olWork": "/works/OL1168083W",
+        "editions": [
+            {
+                "isbn": "9782072878497",
+                "publisher": "Folio",
+                "year": 2020,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12480476-M.jpg",
+                "olid": "OL35736079M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070368228",
+                "publisher": "Gallimard",
+                "year": 1993,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/967386-M.jpg",
+                "olid": "OL8838059M",
+                "translators": [
+                    "Amélie Audiberti"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070248100",
+                "publisher": "Gallimard",
+                "year": null,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/966097-M.jpg",
+                "olid": "OL8837183M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780143425809",
+                "publisher": "Penguin Books",
+                "year": 2015,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15257423-M.jpg",
+                "olid": "OL61722366M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780143440314",
+                "publisher": "Penguin Books",
+                "year": 2011,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15255318-M.jpg",
+                "olid": "OL42959392M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782377315116",
+                "publisher": "Sarbacane",
+                "year": 2021,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10541664-M.jpg",
+                "olid": "OL31851689M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Vieil Homme et la Mer",
+        "type": "BOOK",
+        "authors": [
+            "Ernest Hemingway"
+        ],
+        "summary": "Santiago, vieux pêcheur cubain, livre un combat de trois jours contre un espadon géant.",
+        "popularity": 3,
+        "olWork": "/works/OL63073W",
+        "editions": [
+            {
+                "isbn": "9782070393947",
+                "publisher": "Gallimard",
+                "year": 1996,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/968201-M.jpg",
+                "olid": "OL8838900M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070231706",
+                "publisher": "Gallimard",
+                "year": 1952,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2136294-M.jpg",
+                "olid": "OL9685558M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070420070",
+                "publisher": "Gallimard",
+                "year": 2002,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13263896-M.jpg",
+                "olid": "OL22062945M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070360079",
+                "publisher": "Gallimard",
+                "year": 1971,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/9594481-M.jpg",
+                "olid": "OL21768388M",
+                "translators": [
+                    "Jean Dutourd"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070334353",
+                "publisher": "Folio",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10292054-M.jpg",
+                "olid": "OL8837709M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253056249",
+                "publisher": "Le Livre de Poche",
+                "year": 2003,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL12467286M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780099273967",
+                "publisher": "Vintage",
+                "year": 1999,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/71414-M.jpg",
+                "olid": "OL7316662M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780099479468",
+                "publisher": "Penguin Random House",
+                "year": 1999,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL40356944M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Alchimiste",
+        "type": "BOOK",
+        "authors": [
+            "Paulo Coelho"
+        ],
+        "summary": "Santiago, jeune berger andalou, traverse le détroit et le Sahara à la recherche de sa Légende personnelle.",
+        "popularity": 4,
+        "olWork": "/works/OL796465W",
+        "editions": [
+            {
+                "isbn": "9782290258064",
+                "publisher": "J'ai lu",
+                "year": 2013,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14632861-M.jpg",
+                "olid": "OL51729049M",
+                "translators": [
+                    "Jean Orecchioni"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782910188139",
+                "publisher": "Diffusion Hachette",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/994195-M.jpg",
+                "olid": "OL9011054M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782290141205",
+                "publisher": "J'ai lu",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15108099-M.jpg",
+                "olid": "OL8910637M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782290004449",
+                "publisher": "J'Ai Lu",
+                "year": 2007,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2156134-M.jpg",
+                "olid": "OL9513852M",
+                "translators": [
+                    "Jean Orecchioni"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782843372575",
+                "publisher": "Anne Carriere",
+                "year": 1988,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8684195-M.jpg",
+                "olid": "OL27068423M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253150909",
+                "publisher": "Anne Carrière",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7257534-M.jpg",
+                "olid": "OL22817166M",
+                "translators": [
+                    "Jean Orecchioni"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9788584390670",
+                "publisher": "Paralela",
+                "year": 2017,
+                "language": "pt",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12372777-M.jpg",
+                "olid": "OL35669258M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780062502179",
+                "publisher": "HarperSanFrancisco",
+                "year": 1993,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/48238-M.jpg",
+                "olid": "OL1745833M",
+                "translators": [
+                    "Alan R. Clarke"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780061122415",
+                "publisher": "HarperOne",
+                "year": 2006,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/45762-M.jpg",
+                "olid": "OL9242938M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Harry Potter à l'école des sorciers",
+        "type": "BOOK",
+        "authors": [
+            "J. K. Rowling"
+        ],
+        "summary": "Le jour de ses onze ans, Harry apprend qu'il est sorcier et entre à l'école de Poudlard.",
+        "popularity": 5,
+        "olWork": "/works/OL82563W",
+        "editions": [
+            {
+                "isbn": "9782075094504",
+                "publisher": "Gallimard Jeune",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12023653-M.jpg",
+                "olid": "OL34102204M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782075094450",
+                "publisher": "Gallimard Jeune",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12023659-M.jpg",
+                "olid": "OL34102436M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782075094016",
+                "publisher": "Gallimard Jeune",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12023660-M.jpg",
+                "olid": "OL34102437M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782075145930",
+                "publisher": "Gallimard jeunesse",
+                "year": 2020,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12499091-M.jpg",
+                "olid": "OL36005096M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": [
+                    "Minalima"
+                ]
+            },
+            {
+                "isbn": "9782075094559",
+                "publisher": "Gallimard Jeune",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12023652-M.jpg",
+                "olid": "OL34102203M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070619177",
+                "publisher": "Gallimard Jeune",
+                "year": 2008,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11540348-M.jpg",
+                "olid": "OL32914963M",
+                "translators": [
+                    "Jean-François Ménard"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781408855652",
+                "publisher": "Bloomsbury",
+                "year": 2014,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15159585-M.jpg",
+                "olid": "OL59004869M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781546148500",
+                "publisher": "Scholastic, Incorporated",
+                "year": 2024,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14744999-M.jpg",
+                "olid": "OL53326469M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9789771418818",
+                "publisher": "Naufaul",
+                "year": 2006,
+                "language": "ar",
+                "coverUrl": "https://covers.openlibrary.org/b/id/4930550-M.jpg",
+                "olid": "OL9190999M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781408845646",
+                "publisher": "Bloomsbury Childrens",
+                "year": 2015,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7356030-M.jpg",
+                "olid": "OL25726816M",
+                "translators": [],
+                "illustrators": [
+                    "Jim Kay"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Crime et Châtiment",
+        "type": "BOOK",
+        "authors": [
+            "Fiodor Dostoïevski"
+        ],
+        "summary": "Raskolnikov, étudiant pauvre de Saint-Pétersbourg, assassine une usurière et sombre dans la culpabilité.",
+        "popularity": 2,
+        "olWork": "/works/OL166894W",
+        "editions": [
+            {
+                "isbn": "9780140623512",
+                "publisher": "Penguin Books, Limited",
+                "year": 2007,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14455063-M.jpg",
+                "olid": "OL40377356M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780143107637",
+                "publisher": "Penguin Books",
+                "year": 2015,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12775580-M.jpg",
+                "olid": "OL31039694M",
+                "translators": [
+                    "Oliver Ready"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Orgueil et Préjugés",
+        "type": "BOOK",
+        "authors": [
+            "Jane Austen"
+        ],
+        "summary": "Elizabeth Bennet et Mr Darcy, ou comment surmonter ses premières impressions.",
+        "popularity": 3,
+        "olWork": "/works/OL66554W",
+        "editions": [
+            {
+                "isbn": "9780007874699",
+                "publisher": "HarperCollins Children's Books",
+                "year": 2009,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14534676-M.jpg",
+                "olid": "OL45815348M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782081229518",
+                "publisher": "Flammarion",
+                "year": 2010,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL37738866M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780671465636",
+                "publisher": "Washington Square Press / Pocket Books",
+                "year": 1971,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL47045666M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780593622452",
+                "publisher": "Penguin Young Readers Group",
+                "year": 2024,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15223895-M.jpg",
+                "olid": "OL50705738M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782352875109",
+                "publisher": "Archipoche",
+                "year": 2013,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14534647-M.jpg",
+                "olid": "OL30518691M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Ne tirez pas sur l'oiseau moqueur",
+        "type": "BOOK",
+        "authors": [
+            "Harper Lee"
+        ],
+        "summary": "En Alabama, dans les années 1930, l'avocat Atticus Finch défend un homme noir accusé à tort.",
+        "popularity": 2,
+        "olWork": "/works/OL3140822W",
+        "editions": [
+            {
+                "isbn": "9782253115847",
+                "publisher": "Livre de Poche",
+                "year": 2006,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7784060-M.jpg",
+                "olid": "OL26131085M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781405502641",
+                "publisher": "Hachette Audio",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10489553-M.jpg",
+                "olid": "OL30692647M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780062423337",
+                "publisher": "Harper",
+                "year": 2015,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15153371-M.jpg",
+                "olid": "OL60972905M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781473556812",
+                "publisher": "Penguin Random House",
+                "year": 2014,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14817238-M.jpg",
+                "olid": "OL40302199M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782877065504",
+                "publisher": "Fallois",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15153502-M.jpg",
+                "olid": "OL27961968M",
+                "translators": [
+                    "Isabelle Stoianov"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Meilleur des mondes",
+        "type": "BOOK",
+        "authors": [
+            "Aldous Huxley"
+        ],
+        "summary": "Une société parfaite où le bonheur est fabriqué en laboratoire — jusqu'à l'arrivée d'un « Sauvage ».",
+        "popularity": 2,
+        "olWork": "/works/OL64365W",
+        "editions": [
+            {
+                "isbn": "9781784870959",
+                "publisher": "Random House Export Editions",
+                "year": 2016,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10141683-M.jpg",
+                "olid": "OL28206724M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266283038",
+                "publisher": "Pocket",
+                "year": 2017,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/9382676-M.jpg",
+                "olid": "OL27997515M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9783125777903",
+                "publisher": "Vintage",
+                "year": 2004,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15170715-M.jpg",
+                "olid": "OL61327114M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780060120375",
+                "publisher": "HarperCollins Publishers",
+                "year": 1932,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13223527-M.jpg",
+                "olid": "OL7275142M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "La Métamorphose",
+        "type": "BOOK",
+        "authors": [
+            "Franz Kafka"
+        ],
+        "summary": "Un matin, Gregor Samsa se réveille transformé en un monstrueux insecte.",
+        "popularity": 2,
+        "olWork": "/works/OL498556W",
+        "editions": [
+            {
+                "isbn": "9782253049678",
+                "publisher": "Lgf",
+                "year": 1989,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3103215-M.jpg",
+                "olid": "OL12467180M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080720832",
+                "publisher": "Flammarion",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/971603-M.jpg",
+                "olid": "OL8842037M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080705105",
+                "publisher": "Flammarion",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/971344-M.jpg",
+                "olid": "OL8841812M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782020199520",
+                "publisher": "Seuil",
+                "year": 1997,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2133830-M.jpg",
+                "olid": "OL9817385M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070360741",
+                "publisher": "Gallimard",
+                "year": 1955,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10559452-M.jpg",
+                "olid": "OL31882096M",
+                "translators": [
+                    "Alexandre Vialatte"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782743462529",
+                "publisher": "Maci-livres",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7257551-M.jpg",
+                "olid": "OL25427466M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9789815162462",
+                "publisher": "Penguin Random House SEA Pte Ltd",
+                "year": 2024,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15259404-M.jpg",
+                "olid": "OL62602606M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780241573730",
+                "publisher": "Penguin Books, Limited",
+                "year": 2022,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15117207-M.jpg",
+                "olid": "OL37991176M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9783518013519",
+                "publisher": "Suhrkamp Verlag",
+                "year": 1995,
+                "language": "de",
+                "coverUrl": "https://covers.openlibrary.org/b/id/1015658-M.jpg",
+                "olid": "OL9050036M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Nom de la rose",
+        "type": "BOOK",
+        "authors": [
+            "Umberto Eco"
+        ],
+        "summary": "1327, dans une abbaye bénédictine : Guillaume de Baskerville enquête sur une série de meurtres.",
+        "popularity": 2,
+        "olWork": "/works/OL8996439W",
+        "editions": [
+            {
+                "isbn": "9782253033134",
+                "publisher": "Le Livre de Poche",
+                "year": 2021,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14304463-M.jpg",
+                "olid": "OL47677738M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782246791638",
+                "publisher": "Grasset",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10355278-M.jpg",
+                "olid": "OL28749776M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782246245117",
+                "publisher": "Grasset",
+                "year": 1983,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12446889-M.jpg",
+                "olid": "OL18848542M",
+                "translators": [
+                    "Jean-Noël Schifano"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782246245148",
+                "publisher": "Grasset",
+                "year": 1990,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL8886567M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782878091038",
+                "publisher": "Livraphone",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2184715-M.jpg",
+                "olid": "OL9607976M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780099497035",
+                "publisher": "Vintage",
+                "year": 2005,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10790060-M.jpg",
+                "olid": "OL32128161M",
+                "translators": [
+                    "William Weaver"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780436204227",
+                "publisher": "Vintage",
+                "year": 1992,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13144196-M.jpg",
+                "olid": "OL35453324M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9788845207051",
+                "publisher": "Bompiani",
+                "year": 1989,
+                "language": "it",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10144473-M.jpg",
+                "olid": "OL773050M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782878090987",
+                "publisher": "Livraphone",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL12642130M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Tout s'effondre",
+        "type": "BOOK",
+        "authors": [
+            "Chinua Achebe"
+        ],
+        "summary": "Okonkwo, guerrier respecté d'un village igbo, voit son monde basculer avec l'arrivée des colons.",
+        "popularity": 1,
+        "olWork": "/works/OL891786W",
+        "editions": [
+            {
+                "isbn": "9780385474542",
+                "publisher": "Penguin Books",
+                "year": 2017,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14595726-M.jpg",
+                "olid": "OL51242967M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780072435184",
+                "publisher": "Anchor Books",
+                "year": 2000,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/63345-M.jpg",
+                "olid": "OL9258307M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782708701915",
+                "publisher": "Présence africaine",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14305415-M.jpg",
+                "olid": "OL8913497M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Sapiens : une brève histoire de l'humanité",
+        "type": "BOOK",
+        "authors": [
+            "Yuval Noah Harari"
+        ],
+        "summary": "Comment Homo sapiens a conquis la planète : révolutions cognitive, agricole et scientifique.",
+        "popularity": 4,
+        "olWork": "/works/OL17075811W",
+        "editions": [
+            {
+                "isbn": "9782226479822",
+                "publisher": "Albin Michel",
+                "year": 2022,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13772836-M.jpg",
+                "olid": "OL47308161M",
+                "translators": [
+                    "Pierre-Emmanuel Dauzat"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782226448453",
+                "publisher": "Albin Michel",
+                "year": 2020,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10470983-M.jpg",
+                "olid": "OL30550189M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782226257017",
+                "publisher": "Albin Michel",
+                "year": 2015,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12802779-M.jpg",
+                "olid": "OL27225385M",
+                "translators": [
+                    "Pierre-Emmanuel Dauzat"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782226445506",
+                "publisher": "Albin Michel",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL40213470M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780063212220",
+                "publisher": "Harper",
+                "year": 2021,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11481587-M.jpg",
+                "olid": "OL32849073M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780063051331",
+                "publisher": "HarperCollins Publishers",
+                "year": 2020,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13140965-M.jpg",
+                "olid": "OL29884812M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Attrape-cœurs",
+        "type": "BOOK",
+        "authors": [
+            "J. D. Salinger"
+        ],
+        "summary": "Renvoyé de son lycée, Holden Caulfield erre trois jours dans New York.",
+        "popularity": 2,
+        "olWork": "/works/OL3335245W",
+        "editions": [
+            {
+                "isbn": "9782221083390",
+                "publisher": "Robert Laffont",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3098287-M.jpg",
+                "olid": "OL12459570M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266125352",
+                "publisher": "Robert Laffont",
+                "year": 2004,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14577327-M.jpg",
+                "olid": "OL8890450M",
+                "translators": [
+                    "Annie Saumont"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140237504",
+                "publisher": "Penguin Books",
+                "year": 1994,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15172382-M.jpg",
+                "olid": "OL61361919M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266062336",
+                "publisher": "Pocket",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL8889841M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782266149860",
+                "publisher": "Pocket",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL39220314M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782253009788",
+                "publisher": "Robert Laffont",
+                "year": 1979,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL43691788M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140470925",
+                "publisher": "Penguin",
+                "year": 1977,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13818725-M.jpg",
+                "olid": "OL21146809M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Don Quichotte",
+        "type": "BOOK",
+        "authors": [
+            "Miguel de Cervantes"
+        ],
+        "summary": "Un hidalgo nourri de romans de chevalerie part redresser les torts, flanqué de Sancho Panza.",
+        "popularity": 0,
+        "olWork": "/works/OL503666W",
+        "editions": [
+            {
+                "isbn": "9780307475411",
+                "publisher": "Vintage Books USA",
+                "year": 2010,
+                "language": "es",
+                "coverUrl": "https://covers.openlibrary.org/b/id/7508965-M.jpg",
+                "olid": "OL25984203M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782364370043",
+                "publisher": "Diane de Selliers",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8758418-M.jpg",
+                "olid": "OL27273832M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780543988065",
+                "publisher": "Adamant Media Corporation",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2479904-M.jpg",
+                "olid": "OL10505761M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780198306153",
+                "publisher": "Oxford University Press",
+                "year": 2016,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12702108-M.jpg",
+                "olid": "OL28597970M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780140440102",
+                "publisher": "Penguin Books",
+                "year": 1950,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/6824552-M.jpg",
+                "olid": "OL24770723M",
+                "translators": [
+                    "J.M. Cohen"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Astérix le Gaulois",
+        "type": "COMIC",
+        "authors": [
+            "René Goscinny",
+            "Albert Uderzo"
+        ],
+        "summary": "50 avant J.-C. : un petit village d'irréductibles Gaulois résiste encore et toujours à l'envahisseur.",
+        "popularity": 5,
+        "olWork": "/works/OL267622W",
+        "editions": [
+            {
+                "isbn": "9782012101654",
+                "publisher": "Hachette",
+                "year": 2006,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14377311-M.jpg",
+                "olid": "OL48603000M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782205000962",
+                "publisher": "Dargaud Intl Pub Ltd",
+                "year": 1981,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/973280-M.jpg",
+                "olid": "OL8864188M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782014001143",
+                "publisher": "Hachette",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12041187-M.jpg",
+                "olid": "OL34516401M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782012100015",
+                "publisher": "Hachette",
+                "year": 1999,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14874037-M.jpg",
+                "olid": "OL22462948M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782012101333",
+                "publisher": "Hachette",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/962725-M.jpg",
+                "olid": "OL8833568M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780340373897",
+                "publisher": "Hodder Dargaud",
+                "year": 1985,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL15255980M",
+                "translators": [
+                    "Anthea Bell",
+                    "Derek Hockridge"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782205069006",
+                "publisher": "Dargaud Canada Ltee",
+                "year": 1978,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL8864336M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780828874618",
+                "publisher": "French & European Pubns",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL11462165M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Lotus bleu",
+        "type": "COMIC",
+        "authors": [
+            "Hergé"
+        ],
+        "summary": "Tintin en Chine, aux prises avec les trafiquants d'opium, et la rencontre de son ami Tchang.",
+        "popularity": 4,
+        "olWork": "/works/OL151051W",
+        "editions": [
+            {
+                "isbn": "9782203016057",
+                "publisher": "Casterman",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/3089080-M.jpg",
+                "olid": "OL12448554M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782203001046",
+                "publisher": "Casterman",
+                "year": 1974,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8687390-M.jpg",
+                "olid": "OL19566834M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780867199062",
+                "publisher": "Casterman",
+                "year": 2006,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/658330-M.jpg",
+                "olid": "OL8330760M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782203707047",
+                "publisher": "Casterman",
+                "year": 2006,
+                "language": "en",
+                "coverUrl": null,
+                "olid": "OL17206538M",
+                "translators": [
+                    "Leslie Lonsdale-Cooper",
+                    "Michael Turner"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780416621709",
+                "publisher": "Methuen",
+                "year": 1980,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL22409139M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Persepolis",
+        "type": "COMIC",
+        "authors": [
+            "Marjane Satrapi"
+        ],
+        "summary": "Une enfance à Téhéran pendant la révolution islamique et la guerre Iran-Irak.",
+        "popularity": 4,
+        "olWork": "/works/OL5735175W",
+        "editions": [
+            {
+                "isbn": "9782844146762",
+                "publisher": "L'Association",
+                "year": 2017,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12909206-M.jpg",
+                "olid": "OL39067201M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782844142405",
+                "publisher": "L'Association",
+                "year": 2007,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12838846-M.jpg",
+                "olid": "OL19302833M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782844140586",
+                "publisher": "L'Association",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL17111628M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781407012254",
+                "publisher": "Random House Publishing Group",
+                "year": 2008,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/6442578-M.jpg",
+                "olid": "OL24317872M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780375714832",
+                "publisher": "Pantheon Books",
+                "year": 2007,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/2411534-M.jpg",
+                "olid": "OL10751810M",
+                "translators": [
+                    "Mattias Ripa",
+                    "Blake Ferris"
+                ],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "L'Arabe du futur",
+        "type": "COMIC",
+        "authors": [
+            "Riad Sattouf"
+        ],
+        "summary": "Une jeunesse au Moyen-Orient (1978-1984), entre la Libye de Kadhafi et la Syrie d'Hafez al-Assad.",
+        "popularity": 5,
+        "olWork": "/works/OL21657524W",
+        "editions": [
+            {
+                "isbn": "9782370730145",
+                "publisher": "Allary Éditions",
+                "year": 2014,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12839017-M.jpg",
+                "olid": "OL35717448M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781547907748",
+                "publisher": "French and European Publications Inc",
+                "year": 2018,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14631407-M.jpg",
+                "olid": "OL38568046M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781473638112",
+                "publisher": "Hodder & Stoughton",
+                "year": 2016,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14706211-M.jpg",
+                "olid": "OL29451792M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Maus",
+        "type": "COMIC",
+        "authors": [
+            "Art Spiegelman"
+        ],
+        "summary": "Le témoignage d'un survivant d'Auschwitz, raconté par son fils ; les Juifs y sont des souris, les nazis des chats.",
+        "popularity": 2,
+        "olWork": "/works/OL2056818W",
+        "editions": [
+            {
+                "isbn": "9782080666772",
+                "publisher": "Flammarion",
+                "year": 1992,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/970958-M.jpg",
+                "olid": "OL8841471M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080675347",
+                "publisher": "Flammarion",
+                "year": 1998,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/9243286-M.jpg",
+                "olid": "OL22237613M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782081278028",
+                "publisher": "Flammarion",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14326067-M.jpg",
+                "olid": "OL39480679M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080660299",
+                "publisher": "Flammarion",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/970938-M.jpg",
+                "olid": "OL8841450M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782080666185",
+                "publisher": "Flammarion",
+                "year": 1994,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12597243-M.jpg",
+                "olid": "OL8841468M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780141014081",
+                "publisher": "Penguin Books",
+                "year": 2003,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13011106-M.jpg",
+                "olid": "OL7358382M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780679406419",
+                "publisher": "Pantheon",
+                "year": 1996,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/417357-M.jpg",
+                "olid": "OL7698522M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782081506268",
+                "publisher": "Flammarion",
+                "year": 2019,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL38586559M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Blacksad : Quelque part entre les ombres",
+        "type": "COMIC",
+        "authors": [
+            "Juan Díaz Canales",
+            "Juanjo Guarnido"
+        ],
+        "summary": "Polar noir dans l'Amérique des années 1950 : le détective John Blacksad enquête sur la mort d'une actrice.",
+        "popularity": 3,
+        "olWork": "/works/OL13730634W",
+        "editions": [
+            {
+                "isbn": "9789067938006",
+                "publisher": "Dargaud Benelux",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/14842004-M.jpg",
+                "olid": "OL57683215M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781506716183",
+                "publisher": "Dark Horse Comics",
+                "year": 2020,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13511497-M.jpg",
+                "olid": "OL29467871M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9780743479912",
+                "publisher": "IBooks",
+                "year": 2003,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/478766-M.jpg",
+                "olid": "OL7951144M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9788484312451",
+                "publisher": "Norma Editorial",
+                "year": 2004,
+                "language": "es",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13806897-M.jpg",
+                "olid": "OL23084464M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "One Piece, tome 1 : À l'aube d'une grande aventure",
+        "type": "COMIC",
+        "authors": [
+            "Eiichirō Oda"
+        ],
+        "summary": "Luffy, garçon au corps élastique, prend la mer pour devenir le roi des pirates.",
+        "popularity": 5,
+        "olWork": "/works/OL8215661W",
+        "editions": [
+            {
+                "isbn": "9782723433358",
+                "publisher": "Glénat",
+                "year": 2000,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15260568-M.jpg",
+                "olid": "OL8933698M",
+                "translators": [
+                    "Sylvain Chollet"
+                ],
+                "illustrators": []
+            },
+            {
+                "isbn": "9781421545257",
+                "publisher": "Shonen Jump",
+                "year": 2010,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/15133829-M.jpg",
+                "olid": "OL60495965M",
+                "translators": [
+                    "Andy Nakatani"
+                ],
+                "illustrators": [
+                    "Eiichiro Oda"
+                ]
+            },
+            {
+                "isbn": "9781435221444",
+                "publisher": "Selbite",
+                "year": 2008,
+                "language": "en",
+                "coverUrl": "https://covers.openlibrary.org/b/id/12446280-M.jpg",
+                "olid": "OL35708297M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9784088725093",
+                "publisher": "Shueisha",
+                "year": 1997,
+                "language": "ja",
+                "coverUrl": "https://covers.openlibrary.org/b/id/1041510-M.jpg",
+                "olid": "OL9030141M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Aya de Yopougon",
+        "type": "COMIC",
+        "authors": [
+            "Marguerite Abouet",
+            "Clément Oubrerie"
+        ],
+        "summary": "Abidjan, fin des années 1970 : Aya, dix-neuf ans, rêve de devenir médecin au milieu des intrigues du quartier.",
+        "popularity": 2,
+        "olWork": "/works/OL24346207W",
+        "editions": [
+            {
+                "isbn": "9782070455089",
+                "publisher": "Gallimard",
+                "year": 2013,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/13769552-M.jpg",
+                "olid": "OL47305072M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070628032",
+                "publisher": "Gallimard Bd",
+                "year": 2009,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/11802672-M.jpg",
+                "olid": "OL33097590M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070619955",
+                "publisher": "Gallimard Bd",
+                "year": 2008,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/10869888-M.jpg",
+                "olid": "OL32235335M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070573110",
+                "publisher": "Gallimard",
+                "year": 2005,
+                "language": "fr",
+                "coverUrl": "https://covers.openlibrary.org/b/id/8621263-M.jpg",
+                "olid": "OL20128863M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070695126",
+                "publisher": "Gallimard, Editions",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL38261459M",
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": "9782070575886",
+                "publisher": "Gallimard, Editions",
+                "year": 2012,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": "OL38261451M",
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Ali Zaoua, prince de la rue",
+        "type": "DVD",
+        "authors": [
+            "Nabil Ayouch"
+        ],
+        "summary": "Casablanca : quatre enfants des rues veulent offrir à leur ami Ali des funérailles de prince.",
+        "popularity": 3,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": null,
+                "year": 2000,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Casanegra",
+        "type": "DVD",
+        "authors": [
+            "Nour-Eddine Lakhmari"
+        ],
+        "summary": "Karim et Adil, deux amis désœuvrés, rêvent de quitter les nuits de Casablanca.",
+        "popularity": 2,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": null,
+                "year": 2008,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Adam",
+        "type": "DVD",
+        "authors": [
+            "Maryam Touzani"
+        ],
+        "summary": "Dans la médina de Casablanca, Abla, veuve et boulangère, accueille Samia, jeune femme enceinte.",
+        "popularity": 2,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": null,
+                "year": 2019,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Bleu du caftan",
+        "type": "DVD",
+        "authors": [
+            "Maryam Touzani"
+        ],
+        "summary": "À Salé, Halim, maître caftanier, et son épouse Mina accueillent un jeune apprenti.",
+        "popularity": 2,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": null,
+                "year": 2022,
+                "language": "ar",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Grand Voyage",
+        "type": "DVD",
+        "authors": [
+            "Ismaël Ferroukhi"
+        ],
+        "summary": "Un père et son fils traversent l'Europe en voiture, de la France jusqu'à La Mecque.",
+        "popularity": 2,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": null,
+                "year": 2004,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Intouchables",
+        "type": "DVD",
+        "authors": [
+            "Olivier Nakache",
+            "Éric Toledano"
+        ],
+        "summary": "Un aristocrate tétraplégique engage comme auxiliaire de vie un jeune de banlieue tout juste sorti de prison.",
+        "popularity": 4,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": "Gaumont",
+                "year": 2011,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Fabuleux Destin d'Amélie Poulain",
+        "type": "DVD",
+        "authors": [
+            "Jean-Pierre Jeunet"
+        ],
+        "summary": "À Montmartre, une jeune serveuse décide de faire le bonheur des gens qui l'entourent.",
+        "popularity": 3,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": "Ugc",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Le Voyage de Chihiro",
+        "type": "DVD",
+        "authors": [
+            "Hayao Miyazaki"
+        ],
+        "summary": "Chihiro, dix ans, se retrouve prisonnière d'un monde peuplé d'esprits et doit sauver ses parents.",
+        "popularity": 4,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": "Studio Ghibli",
+                "year": 2001,
+                "language": "fr",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            },
+            {
+                "isbn": null,
+                "publisher": "Studio Ghibli",
+                "year": 2001,
+                "language": "ja",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    },
+    {
+        "title": "Lawrence d'Arabie",
+        "type": "DVD",
+        "authors": [
+            "David Lean"
+        ],
+        "summary": "L'officier britannique T. E. Lawrence unit les tribus arabes contre l'Empire ottoman.",
+        "popularity": 0,
+        "olWork": null,
+        "editions": [
+            {
+                "isbn": null,
+                "publisher": "Columbia Pictures",
+                "year": 1962,
+                "language": "en",
+                "coverUrl": null,
+                "olid": null,
+                "translators": [],
+                "illustrators": []
+            }
+        ]
+    }
+]
