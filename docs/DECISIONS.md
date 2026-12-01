@@ -31,6 +31,12 @@ En codant les entités, trois champs absents du diagramme initial se sont révé
 - **Les DVD n'ont pas d'ISBN** (ils utilisent un code EAN) : `isbn = NULL`. Pour un DVD, l'année de l'édition est celle de la sortie du film, et l'éditeur n'est renseigné que s'il est connu avec certitude.
 - L'objectif d'environ 300 éditions est presque atteint (293) sans données inventées. Les titres marocains récents ont peu d'éditions référencées sur Open Library.
 
+## 2026-12-01 — Cotisations annuelles et comptes de démonstration
+- Cotisations annuelles (hypothèse, non précisée par l'énoncé) : Découverte **50 MAD**, Standard **100 MAD**, Premium **200 MAD**.
+- Comptes de démonstration, avec le mot de passe `demo1234` : `admin@demo.ma` (administrateur, qui a aussi le rôle de bibliothécaire), `biblio@demo.ma` (bibliothécaire) et `adherent@demo.ma` (adhérente Salma Benali, formule Standard, site Talborjt).
+- Les 149 autres adhérents ont des adresses en `@example.org`, un domaine réservé à la documentation, pour qu'aucun courriel réel ne puisse être visé. Trois noms sur quatre sont marocains. Environ 8 % des abonnements sont expirés et 4 % des comptes suspendus, pour montrer les blocages.
+- Numéro de carte : préfixe du site de rattachement suivi d'un numéro séquentiel (`TAL-00001`, `HAM-00001`).
+
 ---
 
 ## Questions à trancher
