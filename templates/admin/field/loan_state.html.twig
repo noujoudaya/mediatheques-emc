@@ -1,0 +1,10 @@
+{# État d'un prêt : rendu, en retard (avec le nombre de jours) ou en cours. #}
+{% set loan = entity.instance %}
+{% set now = field.customOptions.get('now') %}
+{% if loan.returned %}
+    <span class="badge badge-secondary">Rendu</span>
+{% elseif loan.overdue(now) %}
+    <span class="badge badge-danger">En retard ({{ loan.dueAt.diff(now).days }} j)</span>
+{% else %}
+    <span class="badge badge-primary">En cours</span>
+{% endif %}

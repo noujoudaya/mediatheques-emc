@@ -90,6 +90,12 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(MemberCrudController::class, 'Adhérents', 'fa fa-id-card');
         yield MenuItem::linkTo(MembershipPlanCrudController::class, 'Formules', 'fa fa-tags');
 
+        yield MenuItem::section('Circulation (consultation)');
+        yield MenuItem::linkTo(LoanCrudController::class, 'Prêts', 'fa fa-right-left');
+        yield MenuItem::linkTo(ReservationCrudController::class, 'Réservations', 'fa fa-hourglass-half');
+        yield MenuItem::linkTo(TransferCrudController::class, 'Transferts', 'fa fa-truck');
+        yield MenuItem::linkTo(PenaltyCrudController::class, 'Pénalités', 'fa fa-coins');
+
         yield MenuItem::section('Réseau');
         yield MenuItem::linkTo(SiteCrudController::class, 'Sites', 'fa fa-building');
 
