@@ -1,0 +1,67 @@
+# Environnement de développement « Docker d'abord ».
+# Lancement : docker compose up -d --build   →   http://localhost:8080
+#
+# Les identifiants MySQL ci-dessous sont des valeurs de DÉVELOPPEMENT.
+# Pour les changer, exportez les variables dans votre shell (voir .env.example).
+name: mediatheques
+
+services:
+  # PHP-FPM 8.3 : exécute Symfony. Toutes les commandes passent par ce service :
+  #   docker compose exec php bin/console ...
+  php:
+    build:
+      context: docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: mediatheques-php:dev
+    volumes:
+      - ./:/var/www/html
+    environment:
+      # Les vraies variables d'environnement l'emportent sur les fichiers .env de Symfony.
+      DATABASE_URL: mysql://${MYSQL_USER:-app}:${MYSQL_PASSWORD:-app}@database:3306/${MYSQL_DATABASE:-mediatheque}?serverVersion=8.0.46&charset=utf8mb4
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Serveur web : sert public/ et transmet les requêtes PHP à php:9000 (FastCGI).
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./public:/var/www/html/public:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    restart: unless-stopped
+
+  # MySQL 8.0. Base de dev : mediatheque. Base de test (PHPUnit) : mediatheque_test,
+  # créée au premier démarrage par docker/mysql/init/.
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-mediatheque}
+      MYSQL_USER: ${MYSQL_USER:-app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-app}
+      TZ: Africa/Casablanca
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "${MYSQL_HOST_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # 127.0.0.1 force le TCP : pendant l'initialisation, MySQL n'écoute que sur le socket,
+      # donc le service n'est « healthy » qu'une fois réellement prêt.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  db_data:
