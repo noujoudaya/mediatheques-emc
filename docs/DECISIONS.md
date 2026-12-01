@@ -37,6 +37,12 @@ En codant les entités, trois champs absents du diagramme initial se sont révé
 - Les 149 autres adhérents ont des adresses en `@example.org`, un domaine réservé à la documentation, pour qu'aucun courriel réel ne puisse être visé. Trois noms sur quatre sont marocains. Environ 8 % des abonnements sont expirés et 4 % des comptes suspendus, pour montrer les blocages.
 - Numéro de carte : préfixe du site de rattachement suivi d'un numéro séquentiel (`TAL-00001`, `HAM-00001`).
 
+## 2026-12-01 — Exemplaire en transit : site de rattachement
+Pendant un transfert, `Copy.site` reste le **site de départ**. Il ne devient le site d'arrivée qu'à la **réception** (`Transfer.status = RECEIVED`). Le site « actuel » est donc toujours celui où l'exemplaire a été vu pour la dernière fois, et la destination se lit dans `Transfer.toSite`.
+
+## 2026-12-01 — Historique de circulation simulé
+Les fixtures ne tirent pas les statuts au hasard. Elles construisent pour chaque exemplaire une chronologie (historique, puis présent) qui respecte, à la date de chaque événement, les règles de ce journal : quotas, blocage à partir de 20 MAD d'impayés, abonnement valide, pas de prolongation si une réservation attend, mise de côté de 5 jours, pénalité de retard égale au nombre de jours de retard multiplié par le tarif, et plafonnée. 26 invariants sont vérifiés par `tests/DataFixtures/FixturesConsistencyTest.php`.
+
 ---
 
 ## Questions à trancher
