@@ -5,6 +5,11 @@
 # Pour les changer, exportez les variables dans votre shell (voir .env.example).
 name: mediatheques
 
+# Variables communes aux conteneurs qui exécutent Symfony (php et worker).
+x-symfony-env: &symfony-env
+  # Les vraies variables d'environnement l'emportent sur les fichiers .env de Symfony.
+  DATABASE_URL: mysql://${MYSQL_USER:-app}:${MYSQL_PASSWORD:-app}@database:3306/${MYSQL_DATABASE:-mediatheque}?serverVersion=8.0.46&charset=utf8mb4
+
 services:
   # PHP-FPM 8.3 : exécute Symfony. Toutes les commandes passent par ce service :
   #   docker compose exec php bin/console ...
@@ -17,11 +22,29 @@ services:
     image: mediatheques-php:dev
     volumes:
       - ./:/var/www/html
-    environment:
-      # Les vraies variables d'environnement l'emportent sur les fichiers .env de Symfony.
-      DATABASE_URL: mysql://${MYSQL_USER:-app}:${MYSQL_PASSWORD:-app}@database:3306/${MYSQL_DATABASE:-mediatheque}?serverVersion=8.0.46&charset=utf8mb4
+    environment: *symfony-env
     depends_on:
       database:
+        condition: service_healthy
+    healthcheck:
+      # « Sain » une fois les dépendances Composer installées (cf. docker-entrypoint.sh).
+      test: ["CMD", "php", "-r", "exit(is_file('vendor/autoload.php') ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    restart: unless-stopped
+
+  # Worker Messenger : consomme la file « async » (transport Doctrine), utilisée
+  # plus tard pour l'import Open Library par lot. Redémarre toutes les heures
+  # (--time-limit) pour libérer la mémoire et recharger le code.
+  worker:
+    image: mediatheques-php:dev
+    volumes:
+      - ./:/var/www/html
+    environment: *symfony-env
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "-vv"]
+    depends_on:
+      php:
         condition: service_healthy
     restart: unless-stopped
 
