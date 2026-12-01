@@ -1,0 +1,7 @@
+# Chaque test s'exécute dans une transaction annulée à la fin (rollback) :
+# la base de test retrouve son état initial, sans purge entre les tests.
+when@test:
+    dama_doctrine_test:
+        enable_static_connection: true
+        enable_static_meta_data_cache: true
+        enable_static_query_cache: true

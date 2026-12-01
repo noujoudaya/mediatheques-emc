@@ -6,42 +6,33 @@ use Doctrine\Bundle\FixturesBundle\Loader\SymfonyFixturesLoader;
 use Doctrine\Common\DataFixtures\Executor\ORMExecutor;
 use Doctrine\Common\DataFixtures\Purger\ORMPurger;
 use Doctrine\ORM\EntityManagerInterface;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
  * Les données de démonstration respectent les invariants du modèle et les règles de DECISIONS.md.
  * Chaque requête compte les VIOLATIONS d'une règle : on attend 0.
- * Les fixtures sont chargées une seule fois dans la base de test (mediatheque_test).
+ * Les fixtures sont chargées dans la base de test (mediatheque_test), puis annulées (DAMA).
  */
 final class FixturesConsistencyTest extends KernelTestCase
 {
-    private static bool $loaded = false;
-
-    protected function setUp(): void
+    /**
+     * Un seul test : avec dama/doctrine-test-bundle, tout ce qu'un test écrit est annulé
+     * à sa fin. Les fixtures sont donc chargées puis vérifiées dans le même test.
+     */
+    public function testDemoDataRespectsAllInvariants(): void
     {
         self::bootKernel();
-        if (!self::$loaded) {
-            $em = self::getContainer()->get(EntityManagerInterface::class);
-            /** @var SymfonyFixturesLoader $loader */
-            $loader = self::getContainer()->get('doctrine.fixtures.loader');
-            (new ORMExecutor($em, new ORMPurger($em)))->execute($loader->getFixtures());
-            self::$loaded = true;
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        /** @var SymfonyFixturesLoader $loader */
+        $loader = self::getContainer()->get('doctrine.fixtures.loader');
+        (new ORMExecutor($em, new ORMPurger($em)))->execute($loader->getFixtures());
+        $db = $em->getConnection();
+
+        foreach (self::invariants() as $rule => [$sql]) {
+            self::assertSame(0, (int) $db->fetchOne($sql), "Règle violée : $rule");
         }
-    }
 
-    #[DataProvider('invariants')]
-    public function testInvariantHolds(string $sql): void
-    {
-        $violations = (int) self::getContainer()->get(EntityManagerInterface::class)->getConnection()->fetchOne($sql);
-
-        self::assertSame(0, $violations);
-    }
-
-    public function testDemoDataIsRichEnough(): void
-    {
-        $db = self::getContainer()->get(EntityManagerInterface::class)->getConnection();
-
+        // Les données couvrent bien tous les cas à démontrer.
         self::assertGreaterThanOrEqual(280, (int) $db->fetchOne('SELECT COUNT(*) FROM edition'));
         self::assertGreaterThanOrEqual(650, (int) $db->fetchOne('SELECT COUNT(*) FROM copy'));
         self::assertSame(150, (int) $db->fetchOne('SELECT COUNT(*) FROM `member`'));
