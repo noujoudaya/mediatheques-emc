@@ -57,6 +57,14 @@ Les fixtures ne tirent pas les statuts au hasard. Elles construisent pour chaque
 - **Sites et formules** : consultables par les bibliothécaires, modifiables par l'administrateur seul, car les formules fixent les règles de prêt.
 - **Adhérent créé au back-office** : son compte de connexion est créé en même temps, avec un mot de passe aléatoire que personne ne connaît. Il ne peut pas se connecter tant qu'un mot de passe ne lui a pas été attribué. La procédure de première connexion ou de réinitialisation n'est pas prévue dans le périmètre du challenge.
 
+## 2026-12-02 — Niveau 2 : précisions sur les règles implémentées
+- **Jour de retard entamé = dû** : un retour 1 heure après l'échéance coûte 1 jour. Pénalité = tarif journalier de la formule × jours, plafonnée au prix de remplacement, calculée au retour.
+- **Abonnement valable jusqu'au dernier jour inclus.** La comparaison porte sur des dates calendaires, indépendamment du fuseau horaire.
+- **File d'attente** : premier arrivé, premier servi (`createdAt`), parmi les réservations dont le site de retrait est celui où l'exemplaire est rendu. Les transferts vers l'autre site sont hors du périmètre livré : une réservation dont le seul exemplaire disponible est dans l'autre site reste en attente.
+- **La prolongation applique aussi les blocages** (compte suspendu, abonnement expiré, impayés), conformément à la règle « Blocage ».
+- **Transactions** : un helper `Transaction` remplace `wrapInTransaction()`. Doctrine ferme l'EntityManager sur toute exception, y compris une simple violation de règle. Toutes les vérifications sont faites avant la moindre modification, donc l'annulation (rollback) suffit.
+- **Verrous** dans un ordre fixe pour éviter les interblocages : édition (mutex de la file), puis exemplaire, puis adhérent.
+
 ---
 
 ## Questions à trancher

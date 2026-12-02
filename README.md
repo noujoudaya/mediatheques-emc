@@ -55,10 +55,16 @@ Un guide d'installation complet (`INSTALL.md`) sera fourni au niveau 5.
 | Niveau | Thème | État |
 |---|---|---|
 | 1 | Modéliser | ✅ Fait : 17 entités, contraintes en base, migrations, données de démonstration réelles et cohérentes, back-office EasyAdmin (connexion, rôles) |
-| 2 | Faire respecter les règles | ⚪ À faire |
+| 2 | Faire respecter les règles | ✅ Fait (hors transferts, pertes et dégradations) : prêt, retour, prolongation, réservation, annulation, expiration (`app:reservations:expire`) ; transactions et verrous ; 31 tests de règles |
 | 3 | En faire un produit | ⚪ À faire |
 | 4 | S'ouvrir au monde (Open Library) | ⚪ À faire |
 | 5 | Livrer (Docker + INSTALL.md) | 🟡 Environnement Docker en place depuis le premier jour ; INSTALL.md à venir |
+
+## Règles métier (niveau 2)
+
+Services `LoanService` et `ReservationService` (`src/Service/`) : quotas de la formule, blocages (abonnement expiré, compte suspendu, impayés ≥ 20 MAD), pénalité de retard plafonnée, file d'attente avec mise de côté de 5 jours, prolongation refusée si quelqu'un attend. Chaque opération s'exécute dans une transaction avec verrous `PESSIMISTIC_WRITE`.
+
+À planifier chaque nuit : `docker compose exec php bin/console app:reservations:expire`.
 
 ## Back-office
 
