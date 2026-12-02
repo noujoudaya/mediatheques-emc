@@ -67,4 +67,22 @@ class ReservationRepository extends ServiceEntityRepository
             ->setParameter('ready', ReservationStatus::READY)->setParameter('now', $now)
             ->orderBy('r.holdUntil', 'ASC')->getQuery()->getResult();
     }
+
+    /** @return list<Reservation> réservations en attente ou prêtes à retirer */
+    public function findActiveByMember(Member $member): array
+    {
+        return $this->findBy(['member' => $member, 'status' => [ReservationStatus::WAITING, ReservationStatus::READY]], ['createdAt' => 'ASC']);
+    }
+
+    /** Rang dans la file d'attente de l'édition pour ce site de retrait (1 = prochain servi). */
+    public function queuePosition(Reservation $reservation): int
+    {
+        return 1 + (int) $this->createQueryBuilder('r')->select('COUNT(r.id)')
+            ->where('r.edition = :edition')->andWhere('r.pickupSite = :site')->andWhere('r.status = :waiting')
+            ->andWhere('r.createdAt < :createdAt OR (r.createdAt = :createdAt AND r.id < :id)')
+            ->setParameter('edition', $reservation->getEdition())->setParameter('site', $reservation->getPickupSite())
+            ->setParameter('waiting', ReservationStatus::WAITING)
+            ->setParameter('createdAt', $reservation->getCreatedAt())->setParameter('id', $reservation->getId())
+            ->getQuery()->getSingleScalarResult();
+    }
 }

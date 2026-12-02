@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+            <h1 class="h3 section-title mb-1">Bonjour {{ member.firstName }}</h1>
+            <p class="text-muted mb-0 small">Carte {{ member.cardNumber }} · formule {{ member.plan.name }} · {{ member.homeSite.name }} · abonnement valable jusqu'au {{ member.membershipEndsAt|date('d/m/Y') }}</p>
+        </div>
+        <a href="{{ path('app_catalogue') }}" class="btn btn-outline-primary btn-sm">Parcourir le catalogue</a>
+    </div>
+
+    {% if unpaidCents > 0 %}
+        <div class="alert {{ unpaidCents >= 2000 ? 'alert-danger' : 'alert-warning' }} card-soft">
+            Pénalités impayées : <strong>{{ (unpaidCents / 100)|number_format(2, ',', ' ') }} MAD</strong>.
+            {% if unpaidCents >= 2000 %}Prêts, réservations et prolongations sont bloqués à partir de 20 MAD : réglez-les au guichet.{% endif %}
+        </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card card-soft p-4 h-100">
+                <h2 class="h5 section-title">Prêts en cours <span class="text-muted fw-normal">({{ loans|length }}/{{ member.plan.maxLoans }})</span></h2>
+                {% for loan in loans %}
+                    <div class="d-flex flex-wrap align-items-center gap-3 py-2 border-bottom">
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">{{ loan.copy.edition.work.title }}</div>
+                            <div class="small text-muted">
+                                À rendre le {{ loan.dueAt|date('d/m/Y') }}
+                                {% if loan.overdue(now) %}<span class="badge text-bg-danger ms-1">En retard de {{ loan.dueAt.diff(now).days }} j</span>{% endif %}
+                                {% if loan.renewalCount > 0 %}<span class="badge text-bg-light border ms-1">Prolongé {{ loan.renewalCount }} fois</span>{% endif %}
+                            </div>
+                        </div>
+                        <form method="post" action="{{ path('app_account_renew', {id: loan.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('renew-' ~ loan.id) }}">
+                            <button class="btn btn-sm btn-outline-primary" type="submit">Prolonger</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun prêt en cours.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card card-soft p-4 h-100">
+                <h2 class="h5 section-title">Réservations <span class="text-muted fw-normal">({{ reservations|length }}/{{ member.plan.maxReservations }})</span></h2>
+                {% for reservation in reservations %}
+                    <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">{{ reservation.edition.work.title }}</div>
+                            <div class="small text-muted">
+                                {% if reservation.status.value == 'READY' %}
+                                    <span class="badge text-bg-success">À retirer</span> à {{ reservation.pickupSite.name }} avant le {{ reservation.holdUntil|date('d/m/Y') }}
+                                {% elseif reservation.assignedCopy %}
+                                    <span class="badge text-bg-info">En route</span> vers {{ reservation.pickupSite.name }}
+                                {% else %}
+                                    <span class="badge text-bg-warning">En attente</span> position {{ positions[reservation.id] }} · {{ reservation.pickupSite.name }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <form method="post" action="{{ path('app_account_cancel', {id: reservation.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cancel-' ~ reservation.id) }}">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Annuler</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucune réservation en cours.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card card-soft p-4">
+                <h2 class="h5 section-title">Historique</h2>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr class="small text-muted"><th>Titre</th><th>Emprunté</th><th>Rendu</th></tr></thead>
+                        <tbody>
+                        {% for loan in history %}
+                            <tr><td>{{ loan.copy.edition.work.title }}</td><td class="small">{{ loan.loanedAt|date('d/m/Y') }}</td><td class="small">{{ loan.returnedAt|date('d/m/Y') }}</td></tr>
+                        {% else %}
+                            <tr><td colspan="3" class="text-muted">Aucun prêt passé.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card card-soft p-4">
+                <h2 class="h5 section-title">Pénalités impayées</h2>
+                {% for penalty in penalties %}
+                    <div class="d-flex justify-content-between py-1 border-bottom small">
+                        <span>{{ penalty.type|trans }} · {{ penalty.createdAt|date('d/m/Y') }}</span>
+                        <strong>{{ (penalty.amountCents / 100)|number_format(2, ',', ' ') }} MAD</strong>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Aucune pénalité impayée. Merci !</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

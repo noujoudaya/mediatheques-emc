@@ -73,6 +73,64 @@ final class MemberUiTest extends WebTestCase
         self::assertResponseRedirects('/login');
     }
 
+    public function test_un_adherent_prolonge_son_pret_depuis_son_espace(): void
+    {
+        $member = $this->member();
+        $loan = $this->loan($member, $this->copy(CopyStatus::ON_LOAN));
+        $expectedDue = $loan->getDueAt()->modify('+21 days');
+        $this->client->loginUser($member->getUser());
+
+        $this->client->request('GET', '/mon-compte');
+        $this->client->submitForm('Prolonger');
+        $this->client->followRedirect();
+
+        self::assertSelectorTextContains('.alert-success', 'est prolongé jusqu\'au '.$expectedDue->format('d/m/Y'));
+        // Le client a redémarré le noyau : on relit le prêt avec l'EntityManager actuel.
+        $loan = static::getContainer()->get(EntityManagerInterface::class)->find(Loan::class, $loan->getId());
+        self::assertSame(1, $loan->getRenewalCount());
+    }
+
+    public function test_prolongation_refusee_quand_un_autre_adherent_attend(): void
+    {
+        $member = $this->member();
+        $copy = $this->copy(CopyStatus::ON_LOAN);
+        $this->loan($member, $copy);
+        $other = $this->member();
+        $this->save((new Reservation())->setMember($other)->setEdition($copy->getEdition())->setPickupSite($this->site)->setCreatedAt(new \DateTimeImmutable()));
+        $this->client->loginUser($member->getUser());
+
+        $this->client->request('GET', '/mon-compte');
+        $this->client->submitForm('Prolonger');
+        $this->client->followRedirect();
+
+        self::assertSelectorTextContains('.alert-danger', 'Un autre adhérent attend ce document : la prolongation est refusée.');
+    }
+
+    public function test_un_adherent_ne_peut_pas_prolonger_le_pret_d_un_autre(): void
+    {
+        $loan = $this->loan($this->member(), $this->copy(CopyStatus::ON_LOAN));
+        $this->client->loginUser($this->member()->getUser());
+
+        $this->client->request('POST', '/mon-compte/prets/'.$loan->getId().'/prolonger', ['_token' => 'x']);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function test_l_espace_adherent_affiche_retard_et_position_dans_la_file(): void
+    {
+        $member = $this->member();
+        $this->loan($member, $this->copy(CopyStatus::ON_LOAN), '-30 days'); // échéance dépassée de 9 jours
+        $copy = $this->copy(CopyStatus::ON_LOAN);
+        $this->save((new Reservation())->setMember($this->member())->setEdition($copy->getEdition())->setPickupSite($this->site)->setCreatedAt(new \DateTimeImmutable('-2 days')));
+        $this->save((new Reservation())->setMember($member)->setEdition($copy->getEdition())->setPickupSite($this->site)->setCreatedAt(new \DateTimeImmutable('-1 day')));
+        $this->client->loginUser($member->getUser());
+
+        $this->client->request('GET', '/mon-compte');
+
+        self::assertSelectorTextContains('body', 'En retard de 9 j');
+        self::assertSelectorTextContains('body', 'position 2');
+    }
+
     // --- Outils -----------------------------------------------------------------------
 
     private function member(): Member

@@ -30,4 +30,10 @@ class PenaltyRepository extends ServiceEntityRepository
             ->where('p.member = :member')->andWhere('p.paidAt IS NULL')
             ->setParameter('member', $member)->getQuery()->getSingleScalarResult();
     }
+
+    /** @return list<Penalty> */
+    public function findUnpaidByMember(Member $member): array
+    {
+        return $this->findBy(['member' => $member, 'paidAt' => null], ['createdAt' => 'DESC']);
+    }
 }

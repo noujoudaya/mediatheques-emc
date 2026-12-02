@@ -50,4 +50,20 @@ class LoanRepository extends ServiceEntityRepository
             ->setParameter('member', $member)->setParameter('edition', $edition)
             ->getQuery()->getSingleScalarResult();
     }
+
+    /** @return list<Loan> prêts en cours, échéance la plus proche d'abord */
+    public function findOpenByMember(Member $member): array
+    {
+        return $this->findBy(['member' => $member, 'returnedAt' => null], ['dueAt' => 'ASC']);
+    }
+
+    /** @return list<Loan> derniers prêts rendus */
+    public function findReturnedByMember(Member $member, int $limit = 20): array
+    {
+        return $this->createQueryBuilder('l')
+            ->where('l.member = :member')->andWhere('l.returnedAt IS NOT NULL')
+            ->setParameter('member', $member)
+            ->orderBy('l.returnedAt', 'DESC')->setMaxResults($limit)
+            ->getQuery()->getResult();
+    }
 }
