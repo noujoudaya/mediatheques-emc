@@ -5,6 +5,18 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    # Client HTTP dédié à Open Library : URL de base, délai de 5 s et User-Agent descriptif
+    # (Open Library demande d'identifier les applications qui l'interrogent).
+    http_client:
+        scoped_clients:
+            open_library.client:
+                base_uri: 'https://openlibrary.org'
+                timeout: 5
+                max_duration: 5
+                headers:
+                    User-Agent: 'MediathequesEMC/1.0 (projet PFE; +https://github.com/noujoudaya/mediatheques-emc)'
+                    Accept: 'application/json'
+
     #esi: true
     #fragments: true
 
@@ -13,3 +25,4 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+
