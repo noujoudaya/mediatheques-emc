@@ -93,6 +93,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(EditionCrudController::class, 'Éditions', 'fa fa-book-open');
         yield MenuItem::linkTo(CopyCrudController::class, 'Exemplaires', 'fa fa-barcode');
         yield MenuItem::linkTo(ContributorCrudController::class, 'Contributeurs', 'fa fa-user-pen');
+        yield MenuItem::linkToRoute('Importer par ISBN', 'fa fa-cloud-arrow-down', 'admin_import_isbn');
 
         yield MenuItem::section('Adhérents');
         yield MenuItem::linkTo(MemberCrudController::class, 'Adhérents', 'fa fa-id-card');

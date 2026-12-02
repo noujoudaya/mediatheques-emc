@@ -1,0 +1,91 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Importer par ISBN{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    <style>
+        .panel { border: 0; border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(13, 38, 76, .08); }
+        .import-cover { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .5rem; background: #e9ecef; }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <div class="card panel mb-4">
+        <div class="card-body">
+            <p class="text-muted mb-3">
+                Saisissez un ISBN-10 ou ISBN-13 : la clé de contrôle est vérifiée, puis la notice est cherchée sur Open Library.
+                Rien n'est créé avant votre confirmation.
+            </p>
+            <form method="post" class="row g-2 align-items-end">
+                <input type="hidden" name="_token" value="{{ csrf_token('isbn-import') }}">
+                <input type="hidden" name="action" value="preview">
+                <div class="col-sm-8 col-lg-5">
+                    <label for="isbn" class="form-label">ISBN</label>
+                    <input type="text" id="isbn" name="isbn" value="{{ isbn }}" class="form-control"
+                           placeholder="978-2-07-036002-4" required autofocus>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-magnifying-glass"></i> Aperçu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if preview %}
+        {% set book = preview.book %}
+        <div class="card panel">
+            <div class="card-body d-flex flex-column flex-md-row gap-4">
+                {% if book.coverUrl %}
+                    <img src="{{ book.coverUrl }}" alt="Couverture de {{ book.title }}" class="import-cover">
+                {% else %}
+                    <div class="import-cover d-flex align-items-center justify-content-center text-muted small">Pas de couverture</div>
+                {% endif %}
+                <div class="flex-grow-1">
+                    <h2 class="h4 mb-1">{{ book.title }}</h2>
+                    <dl class="row mb-3">
+                        <dt class="col-sm-3">ISBN-13</dt><dd class="col-sm-9">{{ book.isbn }}</dd>
+                        <dt class="col-sm-3">Auteurs</dt><dd class="col-sm-9">{{ book.authors ? book.authors|join(', ') : '—' }}</dd>
+                        <dt class="col-sm-3">Éditeur</dt><dd class="col-sm-9">{{ book.publisher ?? '—' }}</dd>
+                        <dt class="col-sm-3">Année</dt><dd class="col-sm-9">{{ book.year ?? '—' }}</dd>
+                    </dl>
+
+                    {% if preview.duplicate %}
+                        <div class="alert alert-warning">
+                            <strong>Cet ISBN est déjà au catalogue</strong> : aucune fiche ne sera créée.
+                        </div>
+                        {% if preview.differences %}
+                            <table class="table table-sm">
+                                <thead><tr><th>Champ</th><th>Catalogue</th><th>Open Library</th></tr></thead>
+                                <tbody>
+                                {% for field, values in preview.differences %}
+                                    <tr><td>{{ field }}</td><td>{{ values.catalogue ?? '—' }}</td><td>{{ values.openLibrary ?? '—' }}</td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p class="text-success mb-0">La fiche du catalogue correspond à Open Library.</p>
+                        {% endif %}
+                    {% else %}
+                        {% if not book.complete %}
+                            <div class="alert alert-info">
+                                Champs absents sur Open Library : {{ book.missingFields|join(', ') }}.
+                                La fiche sera créée avec le statut « à vérifier ».
+                            </div>
+                        {% endif %}
+                        <form method="post">
+                            <input type="hidden" name="_token" value="{{ csrf_token('isbn-import') }}">
+                            <input type="hidden" name="action" value="create">
+                            <input type="hidden" name="isbn" value="{{ book.isbn }}">
+                            <button type="submit" class="btn btn-success"><i class="fa fa-plus"></i> Créer la fiche</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
