@@ -20,6 +20,7 @@
         <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
             <div class="container">
                 <a class="navbar-brand" href="{{ path('app_home') }}">📚 Médiathèques</a>
+                <a class="nav-link text-white me-auto ms-2" href="{{ path('app_catalogue') }}">Catalogue</a>
                 <div class="d-flex align-items-center gap-2">
                     {% if is_granted('ROLE_LIBRARIAN') %}
                         <a class="btn btn-sm btn-light" href="{{ path('admin') }}">Back-office</a>
@@ -35,6 +36,14 @@
         </nav>
 
         <main class="container py-4 flex-grow-1">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type == 'error' ? 'danger' : type }} alert-dismissible fade show card-soft" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
             {% block body %}{% endblock %}
         </main>
 

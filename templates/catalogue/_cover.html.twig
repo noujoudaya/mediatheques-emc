@@ -1,0 +1,8 @@
+{# Couverture Open Library, ou repli coloré avec le titre. #}
+<div class="cover">
+    {% if edition.coverUrl %}
+        <img src="{{ edition.coverUrl }}" alt="Couverture de {{ edition.work.title }}" loading="lazy">
+    {% else %}
+        <span class="cover-fallback">{{ edition.work.title }}</span>
+    {% endif %}
+</div>

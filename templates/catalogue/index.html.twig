@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+    <h1 class="section-title h3 mb-3">Catalogue</h1>
+
+    <form method="get" action="{{ path('app_catalogue') }}" class="card card-soft p-3 mb-4" role="search">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-5">
+                <label for="q" class="form-label small text-muted mb-1">Rechercher</label>
+                <input type="search" id="q" name="q" value="{{ filters.q }}" class="form-control" placeholder="Titre, auteur ou ISBN">
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="type" class="form-label small text-muted mb-1">Type</label>
+                <select id="type" name="type" class="form-select">
+                    <option value="">Tous les types</option>
+                    {% for type in types %}
+                        <option value="{{ type.value }}" {{ filters.type == type.value ? 'selected' }}>{{ type|trans }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="site" class="form-label small text-muted mb-1">Médiathèque</label>
+                <select id="site" name="site" class="form-select">
+                    <option value="">Les deux sites</option>
+                    {% for site in sites %}
+                        <option value="{{ site.id }}" {{ filters.site == site.id ? 'selected' }}>{{ site.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12 col-md-1 d-grid">
+                <button class="btn btn-primary" type="submit">OK</button>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-muted small">{{ total }} notice{{ total > 1 ? 's' }}{% if filters.q %} pour « {{ filters.q }} »{% endif %}</p>
+
+    {% if editions is empty %}
+        <div class="card card-soft p-5 text-center text-muted">Aucun document ne correspond à votre recherche.</div>
+    {% else %}
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-6 g-3">
+            {% for edition in editions %}
+                <div class="col">
+                    <div class="card card-soft h-100">
+                        <div class="p-2">{% include 'catalogue/_cover.html.twig' %}</div>
+                        <div class="card-body pt-1 px-2 pb-2 d-flex flex-column">
+                            <div class="fw-semibold small text-clamp-2" title="{{ edition.work.title }}">{{ edition.work.title }}</div>
+                            <div class="text-muted small text-truncate">{{ edition.work.authorsLabel }}</div>
+                            <div class="text-muted small mb-2">{{ edition.work.type|trans }}{{ edition.publisher ? ' · ' ~ edition.publisher }}{{ edition.year ? ' · ' ~ edition.year }}</div>
+                            <div class="mt-auto d-flex flex-column gap-1">
+                                {% for site in sites %}
+                                    {% set a = availability[edition.id][site.id] ?? null %}
+                                    {% if a %}
+                                        <span class="badge badge-site text-start {{ a.available > 0 ? 'text-bg-success' : 'text-bg-light border' }}">
+                                            {{ site.name|replace({'Médiathèque ': ''}) }} : {{ a.available > 0 ? a.available ~ ' disponible' ~ (a.available > 1 ? 's') : 'emprunté' }}
+                                        </span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if pages > 1 %}
+            <nav class="mt-4" aria-label="Pagination">
+                <ul class="pagination justify-content-center flex-wrap">
+                    <li class="page-item {{ page <= 1 ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('app_catalogue', filters|merge({page: page - 1})) }}">Précédent</a>
+                    </li>
+                    {% for p in 1..pages %}
+                        {% if p == 1 or p == pages or (p >= page - 2 and p <= page + 2) %}
+                            <li class="page-item {{ p == page ? 'active' }}"><a class="page-link" href="{{ path('app_catalogue', filters|merge({page: p})) }}">{{ p }}</a></li>
+                        {% elseif p == page - 3 or p == page + 3 %}
+                            <li class="page-item disabled"><span class="page-link">…</span></li>
+                        {% endif %}
+                    {% endfor %}
+                    <li class="page-item {{ page >= pages ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('app_catalogue', filters|merge({page: page + 1})) }}">Suivant</a>
+                    </li>
+                </ul>
+            </nav>
+        {% endif %}
+    {% endif %}
+{% endblock %}

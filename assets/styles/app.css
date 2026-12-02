@@ -1,3 +1,34 @@
-body {
-    background-color: skyblue;
+/* Médiathèques — styles communs (Bootstrap 5 + palette bleue). */
+:root {
+    --med-primary: #0d6efd;
+    --med-primary-dark: #0a4fb8;
+    --med-soft: #eef4ff;
+    --med-radius: 1rem;
+    --med-shadow: 0 .25rem 1rem rgba(13, 38, 76, .08);
+    --med-shadow-hover: 0 .5rem 1.5rem rgba(13, 38, 76, .14);
 }
+
+body { background-color: #f6f8fc; }
+
+.card-soft {
+    border: 0;
+    border-radius: var(--med-radius);
+    box-shadow: var(--med-shadow);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hover); transform: translateY(-2px); }
+
+/* Couverture de livre : format 2/3, image ou repli coloré avec le titre. */
+.cover {
+    aspect-ratio: 2 / 3;
+    border-radius: .6rem;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--med-primary), var(--med-primary-dark));
+    display: flex; align-items: center; justify-content: center;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover-fallback { color: #fff; font-weight: 600; text-align: center; padding: .75rem; font-size: .9rem; }
+
+.badge-site { font-weight: 500; }
+.text-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.section-title { font-weight: 700; color: #1b2a4a; }
