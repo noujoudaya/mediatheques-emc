@@ -169,7 +169,10 @@ class CirculationFixtures extends Fixture implements DependentFixtureInterface
                 'demo-loan' => [$at = $daysAgo(10), fn () => $this->currentLoan($copy, $at, member: $this->demo)],
                 'demo-overdue' => [$at = $daysAgo(26), fn () => $this->currentLoan($copy, $at, member: $this->demo)], // 21 j → 5 j de retard
             };
-            $add($copy, $until->modify('-1 day'), 10, $present);
+            // Pertes et dégradations sont des événements PASSÉS : elles passent en premier (order 5),
+            // pour que leurs pénalités comptent dans le blocage des prêts en cours créés ensuite.
+            $isPast = \in_array($scenario, ['lost', 'damaged-out', 'damaged-kept'], true);
+            $add($copy, $until->modify('-1 day'), $isPast ? 5 : 10, $present);
         }
 
         // d) Tous les autres exemplaires : prêt en cours éventuel, selon la popularité.
@@ -202,7 +205,7 @@ class CirculationFixtures extends Fixture implements DependentFixtureInterface
             $this->history($entry['copy'], $entry['until'], allowSiteChanges: !isset($special[$copyId]));
         }
 
-        // 3. Le présent, dans l'ordre : prêts imposés (10), files d'attente (20), scénarios (30), le reste (40).
+        // 3. Le présent, dans l'ordre : pertes et dégradations (5), prêts imposés (10), files d'attente (20), scénarios (30), le reste (40).
         usort($steps, fn ($a, $b) => $a['order'] <=> $b['order']); // tri stable depuis PHP 8
         foreach ($steps as $step) {
             ($step['run'])();
