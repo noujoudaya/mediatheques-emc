@@ -25,3 +25,13 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
+# Tests : les services métier sont récupérés directement dans le conteneur. Tant qu'aucun
+# contrôleur ne les utilise, Symfony les retirerait du conteneur compilé.
+when@test:
+    services:
+        App\Service\LoanService:
+            autowire: true
+            public: true
+        App\Service\ReservationService:
+            autowire: true
+            public: true
