@@ -67,6 +67,17 @@ Les fixtures ne tirent pas les statuts au hasard. Elles construisent pour chaque
 
 ---
 
+## 2026-12-02 — Niveau 4 : import Open Library à l'unité
+
+- **API utilisée** : `GET https://openlibrary.org/api/books?bibkeys=ISBN:…&format=json&jscmd=data` (vérifiée le 2 décembre 2026). Une seule requête renvoie titre, auteurs, éditeurs, date et couverture. Un ISBN inconnu renvoie `{}`. Client HTTP dédié : User-Agent descriptif (nom du projet et dépôt, comme le demande Open Library), délai de 5 s. Une panne devient un message français, sans erreur 500.
+- **ISBN vérifié localement** (clé ISBN-10 modulo 11, ISBN-13 pondéré 1/3) avant tout appel réseau. Un ISBN-10 est converti en ISBN-13, la forme stockée : `2070360024` et `9782070360024` désignent donc le même livre, ce qui permet de repérer les doublons.
+- **Écart avec la question 5** : l'aperçu n'est pas un formulaire prérempli. Le bibliothécaire voit l'aperçu, clique « Créer la fiche », puis arrive sur le formulaire d'édition de la fiche créée pour la compléter. Cela suffit, et c'est plus simple à tester.
+- **Doublon** : l'écran montre les écarts (titre, auteurs, éditeur, année) et **ne crée rien**, ne modifie rien. Reprendre une valeur se fait à la main dans le formulaire de l'édition : pas de fusion automatique, le catalogue reste la source de vérité. La contrainte unique sur `isbn` couvre aussi deux imports simultanés.
+- **`TO_REVIEW`** dès qu'il manque les auteurs, l'éditeur, l'année ou la couverture. Une notice sans titre est traitée comme introuvable.
+- **Œuvre** : une édition dont le titre et le premier auteur correspondent à une œuvre existante s'y rattache (FRBR). Sinon une œuvre est créée, de type « livre » (l'API ne distingue pas roman et BD). Les contributeurs sont réutilisés par nom.
+- **Langue** : `jscmd=data` ne la fournit pas, donc elle vaut `fr` par défaut (catalogue majoritairement francophone) et le bibliothécaire la corrige si besoin.
+- **Import par lot (Messenger) : à faire**, faute de temps.
+
 ## Questions à trancher
 
 ### 1. Deux éditions d'un même roman sont-elles la même œuvre ?
@@ -92,9 +103,9 @@ L'auteur appartient à l'œuvre, quelle que soit l'édition. Le traducteur et l'
 
 ### 5. Que faire quand Open Library renvoie des données incomplètes ou différentes de celles du catalogue ?
 - **Le catalogue reste la source de vérité.** Un import ne remplace jamais une donnée existante sans validation.
-- **Création à l'unité** : l'ISBN (somme de contrôle vérifiée localement) préremplit le formulaire, puis le bibliothécaire valide. Les champs absents restent vides et la fiche passe `TO_REVIEW`.
-- **Notice déjà existante** : l'écran montre les écarts champ par champ (catalogue / Open Library), et le bibliothécaire choisit lesquels reprendre.
-- **Import par lot** : chaque ISBN est traité de façon asynchrone (Messenger). Le rapport classe les résultats en créé, créé à compléter, déjà présent, introuvable et ISBN invalide.
+- **Création à l'unité** : l'ISBN (somme de contrôle vérifiée localement) donne un aperçu de la notice, puis le bibliothécaire valide la création et complète la fiche dans le formulaire d'édition. Les champs absents restent vides et la fiche passe `TO_REVIEW` (voir l'entrée du 2026-12-02, niveau 4).
+- **Notice déjà existante** : l'écran montre les écarts champ par champ (catalogue / Open Library) et ne crée rien. Le bibliothécaire reporte à la main ce qu'il veut reprendre.
+- **Import par lot** (à faire) : chaque ISBN serait traité de façon asynchrone (Messenger). Le rapport classe les résultats en créé, créé à compléter, déjà présent, introuvable et ISBN invalide.
 - La fiche garde l'identifiant Open Library (`olid`) pour la traçabilité.
 
 ---

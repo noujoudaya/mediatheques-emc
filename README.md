@@ -57,7 +57,7 @@ docker compose exec php bin/phpunit
 | 1 | Modéliser | ✅ Fait : 17 entités, contraintes en base, migrations, données de démonstration réelles et cohérentes, back-office EasyAdmin (connexion, rôles) |
 | 2 | Faire respecter les règles | ✅ Fait (hors transferts, pertes et dégradations) : prêt, retour, prolongation, réservation, annulation, expiration (`app:reservations:expire`) ; transactions et verrous ; 31 tests de règles |
 | 3 | En faire un produit | ✅ Fait (statistiques de rotation hors périmètre) : comptes et rôles, catalogue public avec recherche et filtres, fiche et réservation, espace adhérent (prolonger, annuler, historique, pénalités), tableau de bord du back-office, page 403 |
-| 4 | S'ouvrir au monde (Open Library) | ⚪ À faire |
+| 4 | S'ouvrir au monde (Open Library) | 🟡 Partiel : import à l'unité par ISBN dans le back-office (aperçu, doublons, fiche « à vérifier »), tests avec `MockHttpClient`. **Import par lot (Messenger) : à faire** |
 | 5 | Livrer (Docker + INSTALL.md) | ✅ Fait : `docker compose up -d` installe tout (dépendances, migrations, données de démo si la base est vide) ; [`INSTALL.md`](INSTALL.md) ; testé sur un clone neuf |
 
 ## Côté adhérent (niveau 3)
@@ -67,6 +67,13 @@ docker compose exec php bin/phpunit
 - **Fiche** (`/catalogue/{id}`) : détails, exemplaires par site, bouton « Réserver » avec choix du site de retrait.
 - **Mon compte** (`/mon-compte`) : prêts (retard, prolongation), réservations (position dans la file, annulation), historique, pénalités impayées.
 - Les refus des règles métier s'affichent en messages français.
+
+## Import Open Library (niveau 4)
+
+Back-office → **Importer par ISBN** (`/admin/import-isbn`) : saisie d'un ISBN-10 ou ISBN-13, clé de contrôle vérifiée sans appel réseau, puis aperçu de la notice Open Library (titre, auteurs, éditeur, année, couverture). Le bibliothécaire clique « Créer la fiche ».
+- ISBN déjà au catalogue : les écarts catalogue / Open Library sont affichés et rien n'est créé.
+- Champs absents : la fiche est créée avec le statut « à vérifier » (`TO_REVIEW`).
+- À faire : l'import par lot asynchrone (Messenger).
 
 ## Règles métier (niveau 2)
 
