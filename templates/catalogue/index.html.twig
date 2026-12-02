@@ -5,7 +5,7 @@
 {% block body %}
     <h1 class="section-title h3 mb-3">Catalogue</h1>
 
-    <form method="get" action="{{ path('app_catalogue') }}" class="search-bar d-flex flex-wrap flex-md-nowrap align-items-center gap-1 mb-4" role="search">
+    <form method="get" action="{{ path('app_catalogue') }}" data-turbo="false" autocomplete="off" class="search-bar d-flex flex-wrap flex-md-nowrap align-items-center gap-1 mb-4" role="search">
         <label for="type" class="visually-hidden">Type</label>
         <select id="type" name="type" class="form-select">
             <option value="">Tous les types</option>

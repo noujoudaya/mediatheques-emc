@@ -21,8 +21,10 @@ final class CatalogueController extends AbstractController
     {
         $query = $request->query->getString('q');
         $type = WorkType::tryFrom($request->query->getString('type'));
-        $site = $request->query->getInt('site') > 0 ? $sites->find($request->query->getInt('site')) : null;
-        $page = max(1, $request->query->getInt('page', 1));
+        // Les listes « Tous les types » / « Les deux sites » envoient une valeur vide (site=) : getInt() la refuserait (400).
+        $siteId = (int) $request->query->getString('site');
+        $site = $siteId > 0 ? $sites->find($siteId) : null;
+        $page = max(1, (int) $request->query->getString('page', '1'));
 
         $results = $editions->searchCatalogue($query, $type, $site, $page, self::PER_PAGE);
         $items = iterator_to_array($results);
