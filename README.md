@@ -15,13 +15,14 @@ Symfony 7.4 · PHP 8.3 · MySQL 8.0 · Doctrine ORM + Migrations · Twig + Boots
 Prérequis : Docker et Docker Compose.
 
 ```bash
-docker compose up -d --build
-docker compose exec php composer demo:reload   # migrations + données de démonstration
+docker compose up -d
 ```
+
+Cette seule commande installe les dépendances, applique les migrations et charge les données de démonstration si la base est vide. Le premier démarrage prend de 2 à 5 minutes. Voir [`INSTALL.md`](INSTALL.md) pour le guide complet et le dépannage.
 
 L'application est disponible sur <http://localhost:8080>.
 
-`composer demo:reload` peut être relancé à tout moment : il **efface** la base de développement et recharge les mêmes données. Les données sont générées avec une graine fixe, et leurs dates sont calculées à partir du jour du chargement.
+`docker compose exec php composer demo:reload` peut être relancé à tout moment : il **efface** la base de développement et recharge les mêmes données. Les données sont générées avec une graine fixe, et leurs dates sont calculées à partir du jour du chargement.
 
 ### Comptes de démonstration
 
@@ -48,7 +49,6 @@ docker compose exec php bin/console doctrine:migrations:migrate --env=test --no-
 docker compose exec php bin/phpunit
 ```
 
-Un guide d'installation complet (`INSTALL.md`) sera fourni au niveau 5.
 
 ## État d'avancement
 
@@ -58,7 +58,7 @@ Un guide d'installation complet (`INSTALL.md`) sera fourni au niveau 5.
 | 2 | Faire respecter les règles | ✅ Fait (hors transferts, pertes et dégradations) : prêt, retour, prolongation, réservation, annulation, expiration (`app:reservations:expire`) ; transactions et verrous ; 31 tests de règles |
 | 3 | En faire un produit | ⚪ À faire |
 | 4 | S'ouvrir au monde (Open Library) | ⚪ À faire |
-| 5 | Livrer (Docker + INSTALL.md) | 🟡 Environnement Docker en place depuis le premier jour ; INSTALL.md à venir |
+| 5 | Livrer (Docker + INSTALL.md) | ✅ Fait : `docker compose up -d` installe tout (dépendances, migrations, données de démo si la base est vide) ; [`INSTALL.md`](INSTALL.md) ; testé sur un clone neuf |
 
 ## Règles métier (niveau 2)
 
