@@ -5,19 +5,19 @@
 {% block head_stylesheets %}
     {{ parent() }}
     <style>
-        body { --body-bg: #f1f3f6; background: #f1f3f6; }
-        .dash-header h1 { font-size: 1.5rem; font-weight: 700; color: #1b2340; margin: 0; }
-        .panel { background: #fff; border: 0; border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(27, 35, 64, .06); }
+        body { --color-primary: #1f4d3a; --link-color: #1f4d3a; --body-bg: #f5f1e8; background: #f5f1e8; }
+        .dash-header h1 { font-size: 1.5rem; font-weight: 700; color: #222; margin: 0; }
+        .panel { background: #fff; border: 0; border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(60, 45, 20, .06); }
         .stat-card { border-bottom: 4px solid var(--stat-color); }
         .stat-icon {
             width: 3rem; height: 3rem; border-radius: .8rem; display: inline-flex; align-items: center; justify-content: center;
             font-size: 1.25rem; color: var(--stat-color); background: color-mix(in srgb, var(--stat-color) 14%, #fff);
         }
-        .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: #1b2340; }
-        .stat-label { font-size: .85rem; color: #6b7190; }
-        .mini-cover { width: 2.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; background: #e3e6ee; }
-        .top-cover { width: 3.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .4rem; background: #e3e6ee; }
-        .top-rank { font-weight: 800; color: #1ea0dc; width: 1.5rem; }
+        .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: #222; }
+        .stat-label { font-size: .85rem; color: #6f6a60; }
+        .mini-cover { width: 2.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; background: #ece6d8; }
+        .top-cover { width: 3.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .4rem; background: #ece6d8; }
+        .top-rank { font-weight: 800; color: #1f4d3a; width: 1.5rem; }
         .chart-box { position: relative; height: 240px; }
     </style>
 {% endblock %}
@@ -49,11 +49,11 @@
 
     <div class="row g-3 mb-4">
         {% for card in [
-            {label: 'Documents (exemplaires)', value: totalCopies, icon: 'fa-book', color: '#1ea0dc'},
-            {label: 'Adhérents', value: members, icon: 'fa-id-card', color: '#7b61ff'},
-            {label: 'Prêts en cours', value: openLoans, icon: 'fa-right-left', color: '#20c997'},
-            {label: 'Réservations actives', value: activeReservations, icon: 'fa-hourglass-half', color: '#fd9a3e'},
-            {label: 'Prêts en retard', value: overdueLoans, icon: 'fa-triangle-exclamation', color: '#e5484d'},
+            {label: 'Documents (exemplaires)', value: totalCopies, icon: 'fa-book', color: '#1f4d3a'},
+            {label: 'Adhérents', value: members, icon: 'fa-id-card', color: '#8a6d3b'},
+            {label: 'Prêts en cours', value: openLoans, icon: 'fa-right-left', color: '#3d7a5c'},
+            {label: 'Réservations actives', value: activeReservations, icon: 'fa-hourglass-half', color: '#c9a227'},
+            {label: 'Prêts en retard', value: overdueLoans, icon: 'fa-triangle-exclamation', color: '#e8734a'},
         ] %}
             <div class="col-12 col-sm-6 col-xl">
                 <div class="panel stat-card h-100" style="--stat-color: {{ card.color }};">
@@ -96,7 +96,7 @@
                         <div class="min-w-0">
                             <div class="fw-semibold text-truncate">{{ row.edition.work.title }}</div>
                             <div class="small text-muted text-truncate">{{ row.edition.work.authorsLabel }}</div>
-                            <span class="badge badge-info">{{ row.loanCount }} prêts</span>
+                            <span class="small fw-semibold" style="color:#e8734a">{{ row.loanCount }} prêts</span>
                         </div>
                     </div>
                 {% else %}
@@ -123,9 +123,9 @@
                         <td class="text-nowrap small">{{ loan.loanedAt|date('d/m/Y') }}</td>
                         <td class="text-nowrap small">{{ (loan.returnedAt ?? loan.dueAt)|date('d/m/Y') }}</td>
                         <td>
-                            {% if loan.returned %}<span class="badge badge-success">Rendu</span>
-                            {% elseif loan.overdue(now) %}<span class="badge badge-danger">En retard</span>
-                            {% else %}<span class="badge badge-primary">En cours</span>{% endif %}
+                            {% if loan.returned %}<span class="small text-muted">Rendu</span>
+                            {% elseif loan.overdue(now) %}<span class="small fw-semibold" style="color:#e8734a">En retard</span>
+                            {% else %}<span class="small fw-semibold" style="color:#1f4d3a">En cours</span>{% endif %}
                         </td>
                     </tr>
                 {% else %}
@@ -139,7 +139,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (!window.Chart) { return; } // CDN indisponible : la page reste utilisable sans graphiques
-            const accent = '#1ea0dc';
+            const accent = '#1f4d3a';
             const common = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                 scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } };
             const days = {{ loansPerDay|json_encode|raw }};
@@ -147,8 +147,8 @@
             new Chart(document.getElementById('chart-days'), { type: 'bar', options: common,
                 data: { labels: days.labels, datasets: [{ label: 'Prêts', data: days.values, backgroundColor: accent, borderRadius: 6 }] } });
             new Chart(document.getElementById('chart-months'), { type: 'line', options: common,
-                data: { labels: months.labels, datasets: [{ label: 'Prêts', data: months.values, borderColor: '#7b61ff',
-                    backgroundColor: 'rgba(123, 97, 255, .12)', fill: true, tension: .35, pointRadius: 4 }] } });
+                data: { labels: months.labels, datasets: [{ label: 'Prêts', data: months.values, borderColor: '#e8734a',
+                    backgroundColor: 'rgba(232, 115, 74, .12)', fill: true, tension: .35, pointRadius: 4 }] } });
         });
     </script>
 {% endblock %}

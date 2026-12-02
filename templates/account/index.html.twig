@@ -28,7 +28,7 @@
                             <div class="fw-semibold">{{ loan.copy.edition.work.title }}</div>
                             <div class="small text-muted">
                                 À rendre le {{ loan.dueAt|date('d/m/Y') }}
-                                {% if loan.overdue(now) %}<span class="badge text-bg-danger ms-1">En retard de {{ loan.dueAt.diff(now).days }} j</span>{% endif %}
+                                {% if loan.overdue(now) %}<span class="small fw-semibold text-highlight ms-1">En retard de {{ loan.dueAt.diff(now).days }} j</span>{% endif %}
                                 {% if loan.renewalCount > 0 %}<span class="badge text-bg-light border ms-1">Prolongé {{ loan.renewalCount }} fois</span>{% endif %}
                             </div>
                         </div>

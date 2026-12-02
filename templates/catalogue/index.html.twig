@@ -5,34 +5,24 @@
 {% block body %}
     <h1 class="section-title h3 mb-3">Catalogue</h1>
 
-    <form method="get" action="{{ path('app_catalogue') }}" class="card card-soft p-3 mb-4" role="search">
-        <div class="row g-2 align-items-end">
-            <div class="col-12 col-md-5">
-                <label for="q" class="form-label small text-muted mb-1">Rechercher</label>
-                <input type="search" id="q" name="q" value="{{ filters.q }}" class="form-control" placeholder="Titre, auteur ou ISBN">
-            </div>
-            <div class="col-6 col-md-3">
-                <label for="type" class="form-label small text-muted mb-1">Type</label>
-                <select id="type" name="type" class="form-select">
-                    <option value="">Tous les types</option>
-                    {% for type in types %}
-                        <option value="{{ type.value }}" {{ filters.type == type.value ? 'selected' }}>{{ type|trans }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-6 col-md-3">
-                <label for="site" class="form-label small text-muted mb-1">Médiathèque</label>
-                <select id="site" name="site" class="form-select">
-                    <option value="">Les deux sites</option>
-                    {% for site in sites %}
-                        <option value="{{ site.id }}" {{ filters.site == site.id ? 'selected' }}>{{ site.name }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-12 col-md-1 d-grid">
-                <button class="btn btn-primary" type="submit">OK</button>
-            </div>
-        </div>
+    <form method="get" action="{{ path('app_catalogue') }}" class="search-bar d-flex flex-wrap flex-md-nowrap align-items-center gap-1 mb-4" role="search">
+        <label for="type" class="visually-hidden">Type</label>
+        <select id="type" name="type" class="form-select">
+            <option value="">Tous les types</option>
+            {% for type in types %}
+                <option value="{{ type.value }}" {{ filters.type == type.value ? 'selected' }}>{{ type|trans }}</option>
+            {% endfor %}
+        </select>
+        <label for="q" class="visually-hidden">Rechercher</label>
+        <input type="search" id="q" name="q" value="{{ filters.q }}" class="form-control flex-grow-1" placeholder="Titre, auteur ou ISBN">
+        <label for="site" class="visually-hidden">Médiathèque</label>
+        <select id="site" name="site" class="form-select">
+            <option value="">Les deux sites</option>
+            {% for site in sites %}
+                <option value="{{ site.id }}" {{ filters.site == site.id ? 'selected' }}>{{ site.name|replace({'Médiathèque ': ''}) }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-primary px-4" type="submit">Rechercher</button>
     </form>
 
     <p class="text-muted small">{{ total }} notice{{ total > 1 ? 's' }}{% if filters.q %} pour « {{ filters.q }} »{% endif %}</p>
@@ -43,18 +33,18 @@
         <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-6 g-3">
             {% for edition in editions %}
                 <div class="col">
-                    <a href="{{ path('app_edition_show', {id: edition.id}) }}" class="card card-soft h-100 text-decoration-none text-body">
-                        <div class="p-2">{% include 'catalogue/_cover.html.twig' %}</div>
-                        <div class="card-body pt-1 px-2 pb-2 d-flex flex-column">
-                            <div class="fw-semibold small text-clamp-2" title="{{ edition.work.title }}">{{ edition.work.title }}</div>
-                            <div class="text-muted small text-truncate">{{ edition.work.authorsLabel }}</div>
+                    <a href="{{ path('app_edition_show', {id: edition.id}) }}" class="card book-card h-100 text-decoration-none text-body">
+                        {% include 'catalogue/_cover.html.twig' %}
+                        <div class="pt-2 d-flex flex-column">
+                            <div class="book-title small text-clamp-2" title="{{ edition.work.title }}">{{ edition.work.title }}</div>
+                            <div class="book-meta text-truncate">{{ edition.work.authorsLabel }}</div>
                             <div class="text-muted small mb-2">{{ edition.work.type|trans }}{{ edition.publisher ? ' · ' ~ edition.publisher }}{{ edition.year ? ' · ' ~ edition.year }}</div>
-                            <div class="mt-auto d-flex flex-column gap-1">
+                            <div class="mt-1 d-flex flex-column">
                                 {% for site in sites %}
                                     {% set a = availability[edition.id][site.id] ?? null %}
                                     {% if a %}
-                                        <span class="badge badge-site text-start {{ a.available > 0 ? 'text-bg-success' : 'text-bg-light border' }}">
-                                            {{ site.name|replace({'Médiathèque ': ''}) }} : {{ a.available > 0 ? a.available ~ ' disponible' ~ (a.available > 1 ? 's') : 'emprunté' }}
+                                        <span class="book-meta {{ a.available == 0 ? 'text-highlight' }}">
+                                            {{ a.available > 0 ? a.available ~ ' disponible' ~ (a.available > 1 ? 's') : 'Indisponible' }} · {{ site.name|replace({'Médiathèque ': ''}) }}
                                         </span>
                                     {% endif %}
                                 {% endfor %}

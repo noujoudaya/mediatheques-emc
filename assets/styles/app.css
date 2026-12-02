@@ -1,19 +1,19 @@
 /* Médiathèques — styles communs : fond lavande très clair, cartes blanches, accent bleu ciel, texte marine. */
 :root {
-    --med-bg: #f4f3fb;
-    --med-accent: #1ea0dc;
-    --med-accent-dark: #1683b5;
-    --med-navy: #1b2340;
-    --med-muted: #6b7190;
+    --med-bg: #f5f1e8;
+    --med-accent: #1f4d3a;
+    --med-accent-dark: #163a2b;
+    --med-navy: #222;
+    --med-muted: #6f6a60;
     --med-radius: 1rem;
-    --med-shadow: 0 .25rem 1rem rgba(27, 35, 64, .07);
-    --med-shadow-hover: 0 .6rem 1.6rem rgba(27, 35, 64, .13);
+    --med-shadow: 0 .25rem 1rem rgba(60, 45, 20, .07);
+    --med-shadow-hover: 0 .6rem 1.6rem rgba(60, 45, 20, .13);
 
     /* Bootstrap reprend l'accent pour les liens et les boutons « primary ». */
     --bs-primary: var(--med-accent);
-    --bs-primary-rgb: 30, 160, 220;
+    --bs-primary-rgb: 31, 77, 58;
     --bs-link-color: var(--med-accent-dark);
-    --bs-link-color-rgb: 22, 131, 181;
+    --bs-link-color-rgb: 22, 58, 43;
     --bs-link-hover-color: var(--med-navy);
     --bs-body-color: var(--med-navy);
     --bs-emphasis-color: var(--med-navy);
@@ -36,11 +36,11 @@ body { background-color: var(--med-bg); color: var(--med-navy); }
 .text-primary { color: var(--med-accent-dark) !important; }
 .bg-primary { background-color: var(--med-accent) !important; }
 .pagination { --bs-pagination-active-bg: var(--med-accent); --bs-pagination-active-border-color: var(--med-accent); --bs-pagination-color: var(--med-accent-dark); }
-.form-control:focus, .form-select:focus { border-color: var(--med-accent); box-shadow: 0 0 0 .2rem rgba(30, 160, 220, .2); }
+.form-control:focus, .form-select:focus { border-color: var(--med-accent); box-shadow: 0 0 0 .2rem rgba(31, 77, 58, .2); }
 
 /* Barre de navigation blanche. */
-.site-nav { background: #fff; box-shadow: 0 1px 0 rgba(27, 35, 64, .06); }
-.site-nav .nav-link { color: var(--med-navy); font-weight: 500; }
+.site-nav { background: #fff; box-shadow: 0 1px 0 rgba(60, 45, 20, .06); }
+.site-nav .nav-link { color: #5a5a5a; font-weight: 500; }
 .site-nav .nav-link:hover, .site-nav .nav-link.active { color: var(--med-accent); }
 .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--med-navy); text-decoration: none; }
 .brand-mark {
@@ -78,18 +78,19 @@ a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hov
 /* ---------------------------------------------------------------------------
  * Accueil : bandeau pleine largeur (photo + voile sombre), À propos, Nouveautés, Par catégorie.
  * ------------------------------------------------------------------------- */
+/* Bandeau : photo conservée sous un voile crème, texte sombre. */
 .hero {
     position: relative;
     min-height: clamp(22rem, 62vh, 36rem);
     display: flex; align-items: center; justify-content: center; text-align: center;
-    color: #fff;
-    background: var(--med-navy) center / cover no-repeat;
+    color: var(--med-navy);
+    background: var(--med-bg) center / cover no-repeat;
 }
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 20, 40, .55), rgba(15, 20, 40, .72)); }
+.hero::before { content: ""; position: absolute; inset: 0; background: rgba(245, 241, 232, .86); }
 .hero-content { position: relative; max-width: 52rem; padding: 3rem 1rem; }
 .hero-title { text-transform: uppercase; font-weight: 800; letter-spacing: .06em; font-size: clamp(1.7rem, 5vw, 3.2rem); }
 .hero-quote { font-size: clamp(.95rem, 2vw, 1.1rem); opacity: .9; font-style: italic; margin: 1rem auto 2rem; max-width: 40rem; }
-.hero .btn-light { color: var(--med-navy); font-weight: 600; padding: .7rem 1.8rem; }
+.hero .btn-light { --bs-btn-bg: var(--med-accent); --bs-btn-color: #fff; --bs-btn-border-color: var(--med-accent); --bs-btn-hover-bg: var(--med-accent-dark); --bs-btn-hover-color: #fff; font-weight: 600; padding: .7rem 1.8rem; }
 
 .section { padding-block: 3.5rem; }
 .about-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--med-radius); box-shadow: var(--med-shadow); }
@@ -100,8 +101,32 @@ a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hov
 .nav-pills .nav-link { border-radius: 2rem; padding-inline: 1.3rem; background: #fff; margin: 0 .25rem; box-shadow: var(--med-shadow); }
 
 /* Pied de page. */
-.site-footer { background: var(--med-navy); color: rgba(255, 255, 255, .75); }
+.site-footer { background: var(--med-accent-dark); color: rgba(255, 255, 255, .75); }
 .site-footer a { color: rgba(255, 255, 255, .85); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
 .site-footer .brand { color: #fff; }
 .site-footer .brand small { color: rgba(255, 255, 255, .6); }
+
+/* ---------------------------------------------------------------------------
+ * Style calme « découverte de livres » : logo texte, cartes sans cadre, accents orange discrets.
+ * ------------------------------------------------------------------------- */
+.brand-title { text-transform: uppercase; letter-spacing: .18em; font-size: .95rem; font-weight: 800; color: var(--med-navy); }
+.text-highlight { color: #e8734a !important; }
+.eyebrow { color: #e8734a; }
+.stat-number { color: var(--med-accent); }
+
+/* Carte de livre : pas de cadre ni de badge, juste la couverture ombrée, le titre, l'auteur, la disponibilité. */
+.book-card { background: transparent; border: 0; box-shadow: none; }
+.book-card .cover { border-radius: .7rem; box-shadow: 0 .4rem 1.1rem rgba(60, 45, 20, .16); transition: transform .2s ease, box-shadow .2s ease; }
+.book-card:hover .cover { transform: translateY(-3px); box-shadow: 0 .7rem 1.6rem rgba(60, 45, 20, .22); }
+.book-card .book-title { font-weight: 700; color: var(--med-navy); }
+.book-meta { color: var(--med-muted); font-size: .82rem; }
+
+/* Barre de recherche : une seule barre blanche arrondie. */
+.search-bar { background: #fff; border-radius: 2rem; box-shadow: var(--med-shadow); padding: .35rem; }
+.search-bar .form-control, .search-bar .form-select { border: 0; background-color: transparent; box-shadow: none; }
+.search-bar .form-select { max-width: 11rem; border-right: 1px solid #ece6d8; border-radius: 0; }
+
+/* Badges adoucis : plus de vert vif ni de bleu. */
+.badge.text-bg-success, .badge.text-bg-primary, .badge.text-bg-info { background-color: #e3ece6 !important; color: var(--med-accent) !important; }
+.badge.text-bg-warning, .badge.text-bg-danger { background-color: #fbe6dd !important; color: #b9512b !important; }
