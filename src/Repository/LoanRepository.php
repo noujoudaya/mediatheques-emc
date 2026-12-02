@@ -78,4 +78,45 @@ class LoanRepository extends ServiceEntityRepository
             ->setMaxResults($limit)
             ->getQuery()->getResult();
     }
+
+    /**
+     * Nombre de prêts par jour (clé « Y-m-d ») depuis $from. SQL natif : DQL n'a pas de fonction DATE().
+     *
+     * @return array<string, int>
+     */
+    public function countPerDaySince(\DateTimeImmutable $from): array
+    {
+        return $this->countGroupedSince('DATE_FORMAT(loaned_at, \'%Y-%m-%d\')', $from);
+    }
+
+    /** @return array<string, int> nombre de prêts par mois (clé « Y-m ») depuis $from */
+    public function countPerMonthSince(\DateTimeImmutable $from): array
+    {
+        return $this->countGroupedSince('DATE_FORMAT(loaned_at, \'%Y-%m\')', $from);
+    }
+
+    /** @return array<string, int> */
+    private function countGroupedSince(string $bucketSql, \DateTimeImmutable $from): array
+    {
+        $rows = $this->getEntityManager()->getConnection()->fetchAllKeyValue(
+            "SELECT $bucketSql AS bucket, COUNT(*) FROM loan WHERE loaned_at >= :from GROUP BY bucket",
+            ['from' => $from->format('Y-m-d H:i:s')],
+        );
+
+        return array_map('intval', $rows);
+    }
+
+    /** @return list<array{editionId: int, loanCount: int}> les éditions les plus empruntées (tout l'historique) */
+    public function findMostBorrowedEditionIds(int $limit): array
+    {
+        return array_map(static fn (array $row): array => ['editionId' => (int) $row['editionId'], 'loanCount' => (int) $row['loanCount']],
+            $this->createQueryBuilder('l')
+                ->select('IDENTITY(c.edition) AS editionId', 'COUNT(l.id) AS loanCount')
+                ->join('l.copy', 'c')
+                ->groupBy('editionId')
+                ->orderBy('loanCount', 'DESC')
+                ->addOrderBy('editionId', 'ASC')
+                ->setMaxResults($limit)
+                ->getQuery()->getArrayResult());
+    }
 }

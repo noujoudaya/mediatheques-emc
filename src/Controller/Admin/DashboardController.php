@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Enum\CopyStatus;
 use App\Enum\ReservationStatus;
 use App\Repository\CopyRepository;
+use App\Repository\EditionRepository;
 use App\Repository\LoanRepository;
 use App\Repository\MemberRepository;
 use App\Repository\PenaltyRepository;
@@ -36,6 +37,7 @@ class DashboardController extends AbstractDashboardController
         private readonly TransferRepository $transfers,
         private readonly PenaltyRepository $penalties,
         private readonly MemberRepository $members,
+        private readonly EditionRepository $editions,
         private readonly ClockInterface $clock,
     ) {
     }
@@ -57,7 +59,54 @@ class DashboardController extends AbstractDashboardController
             'unpaidCents' => $this->penalties->sumUnpaidCents(),
             'movements' => $this->loans->findLatestMovements(8),
             'now' => $this->clock->now(),
+            'loansPerDay' => $this->loansPerDay(),
+            'loansPerMonth' => $this->loansPerMonth(),
+            'mostBorrowed' => $this->mostBorrowed(),
+            'welcomeName' => ucfirst(strstr((string) $this->getUser()?->getUserIdentifier(), '@', true) ?: 'bibliothécaire'),
         ]);
+    }
+
+    /** @return array{labels: list<string>, values: list<int>} les 7 derniers jours, aujourd'hui compris (0 si aucun prêt) */
+    private function loansPerDay(): array
+    {
+        $today = $this->clock->now()->setTime(0, 0);
+        $counts = $this->loans->countPerDaySince($today->modify('-6 days'));
+        $chart = ['labels' => [], 'values' => []];
+        for ($i = 6; $i >= 0; --$i) {
+            $day = $today->modify("-$i days");
+            $chart['labels'][] = $day->format('d/m');
+            $chart['values'][] = $counts[$day->format('Y-m-d')] ?? 0;
+        }
+
+        return $chart;
+    }
+
+    /** @return array{labels: list<string>, values: list<int>} les 6 derniers mois, le mois en cours compris */
+    private function loansPerMonth(): array
+    {
+        $months = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+        $firstOfMonth = $this->clock->now()->modify('first day of this month')->setTime(0, 0);
+        $counts = $this->loans->countPerMonthSince($firstOfMonth->modify('-5 months'));
+        $chart = ['labels' => [], 'values' => []];
+        for ($i = 5; $i >= 0; --$i) {
+            $month = $firstOfMonth->modify("-$i months");
+            $chart['labels'][] = $months[(int) $month->format('n') - 1].' '.$month->format('Y');
+            $chart['values'][] = $counts[$month->format('Y-m')] ?? 0;
+        }
+
+        return $chart;
+    }
+
+    /** @return list<array{edition: \App\Entity\Edition, loanCount: int}> */
+    private function mostBorrowed(): array
+    {
+        $top = $this->loans->findMostBorrowedEditionIds(3);
+        $editions = [];
+        foreach ($this->editions->findBy(['id' => array_column($top, 'editionId')]) as $edition) {
+            $editions[$edition->getId()] = $edition;
+        }
+
+        return array_map(static fn (array $row): array => ['edition' => $editions[$row['editionId']], 'loanCount' => $row['loanCount']], $top);
     }
 
     public function configureDashboard(): Dashboard
