@@ -32,6 +32,8 @@ security:
                 password_parameter: password
                 enable_csrf: true
                 default_target_path: app_home
+            # Connecté mais sans les droits : page 403 en français (src/Security/AccessDeniedHandler.php).
+            access_denied_handler: App\Security\AccessDeniedHandler
             logout:
                 path: app_logout
                 target: app_home

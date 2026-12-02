@@ -36,6 +36,10 @@ final class AdminAccessTest extends WebTestCase
         $this->client->request('GET', '/admin');
 
         self::assertResponseStatusCodeSame(403);
+        // Page 403 conviviale, en français, avec des liens de sortie.
+        self::assertSelectorTextContains('h1', 'Accès refusé');
+        self::assertSelectorTextContains('body', 'Le back-office est accessible aux bibliothécaires uniquement.');
+        self::assertSelectorExists('a[href="/catalogue"]');
     }
 
     public function testMemberCannotAccessAnAdminCrudPageDirectly(): void
