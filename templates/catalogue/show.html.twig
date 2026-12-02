@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ edition.work.title }}{% endblock %}
+
+{% block body %}
+    <nav aria-label="Fil d'Ariane" class="mb-3"><a href="{{ path('app_catalogue') }}" class="text-decoration-none">← Retour au catalogue</a></nav>
+
+    <div class="row g-4">
+        <div class="col-8 col-sm-5 col-md-3 mx-auto mx-md-0">
+            <div class="card card-soft p-2">{% include 'catalogue/_cover.html.twig' %}</div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card card-soft p-4 mb-4">
+                <span class="badge text-bg-primary align-self-start mb-2">{{ edition.work.type|trans }}</span>
+                <h1 class="h3 section-title mb-1">{{ edition.work.title }}</h1>
+                <p class="text-muted mb-3">{{ edition.work.authorsLabel }}</p>
+
+                <dl class="row small mb-3">
+                    {% for label, value in {
+                        'Éditeur': edition.publisher,
+                        'Année': edition.year,
+                        'Langue': edition.language|upper,
+                        'ISBN': edition.isbn,
+                    } %}
+                        {% if value %}<dt class="col-4 col-lg-2 text-muted fw-normal">{{ label }}</dt><dd class="col-8 col-lg-10 mb-1">{{ value }}</dd>{% endif %}
+                    {% endfor %}
+                    {% for contribution in edition.contributions %}
+                        <dt class="col-4 col-lg-2 text-muted fw-normal">{{ contribution.role|trans }}</dt><dd class="col-8 col-lg-10 mb-1">{{ contribution.contributor.fullName }}</dd>
+                    {% endfor %}
+                </dl>
+                {% if edition.work.summary %}<p class="mb-0">{{ edition.work.summary }}</p>{% endif %}
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card card-soft p-4 h-100">
+                        <h2 class="h5 section-title">Exemplaires</h2>
+                        {% for site in sites %}
+                            {% set siteCopies = copies|filter(c => c.site.id == site.id) %}
+                            <h3 class="h6 mt-3 mb-2">{{ site.name }}</h3>
+                            {% if siteCopies is empty %}
+                                <p class="text-muted small mb-0">Aucun exemplaire dans ce site.</p>
+                            {% else %}
+                                <ul class="list-group list-group-flush">
+                                    {% for copy in siteCopies %}
+                                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                            <span class="small text-muted">{{ copy.barcode }}</span>
+                                            <span class="badge {{ copy.status.value == 'AVAILABLE' ? 'text-bg-success' : (copy.status.value in ['LOST', 'DAMAGED'] ? 'text-bg-secondary' : 'text-bg-warning') }}">{{ copy.status|trans }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card card-soft p-4 h-100">
+                        <h2 class="h5 section-title">Réserver</h2>
+                        {% if activeReservation %}
+                            <p class="mb-0">Vous avez déjà réservé ce document ({{ activeReservation.status|trans|lower }}, retrait à {{ activeReservation.pickupSite.name }}).</p>
+                        {% elseif member %}
+                            <form method="post" action="{{ path('app_edition_reserve', {id: edition.id}) }}">
+                                <label for="pickupSite" class="form-label small text-muted">Site de retrait</label>
+                                <select id="pickupSite" name="pickupSite" class="form-select mb-3">
+                                    {% for site in sites %}
+                                        <option value="{{ site.id }}" {{ site.id == member.homeSite.id ? 'selected' }}>{{ site.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="hidden" name="_token" value="{{ csrf_token('reserve-' ~ edition.id) }}">
+                                <button type="submit" class="btn btn-primary w-100">Réserver</button>
+                            </form>
+                            <p class="small text-muted mt-2 mb-0">Si un exemplaire est disponible en rayon, empruntez-le directement au guichet.</p>
+                        {% elseif app.user %}
+                            <p class="text-muted mb-0">La réservation est réservée aux adhérents.</p>
+                        {% else %}
+                            <p class="mb-2">Connectez-vous pour réserver ce document.</p>
+                            <a href="{{ path('app_login') }}" class="btn btn-outline-primary w-100">Se connecter</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
