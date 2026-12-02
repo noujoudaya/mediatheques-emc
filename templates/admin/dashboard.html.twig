@@ -14,10 +14,13 @@
             font-size: 1.25rem; color: var(--stat-color); background: color-mix(in srgb, var(--stat-color) 14%, #fff);
         }
         .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: #222; }
-        .stat-label { font-size: .85rem; color: #6f6a60; }
+        .stat-label { font-size: .85rem; color: #666; }
         .mini-cover { width: 2.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; background: #ece6d8; }
         .top-cover { width: 3.4rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .4rem; background: #ece6d8; }
         .top-rank { font-weight: 800; color: #1f4d3a; width: 1.5rem; }
+        .panel, .panel h2, .panel td, .panel th, .dash-header .text-muted, .panel .text-muted { color: #222; }
+        .panel .text-muted, .panel .small.text-muted, .dash-header .text-muted { color: #666 !important; }
+        .panel .table { --bs-table-bg: #fff; --bs-table-color: #222; --table-bg: #fff; color: #222; }
         .chart-box { position: relative; height: 240px; }
     </style>
 {% endblock %}
@@ -140,8 +143,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             if (!window.Chart) { return; } // CDN indisponible : la page reste utilisable sans graphiques
             const accent = '#1f4d3a';
+            Chart.defaults.color = '#444';
+            Chart.defaults.borderColor = '#ece6d8';
             const common = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } };
+                scales: { y: { beginAtZero: true, ticks: { precision: 0, color: '#444' } }, x: { grid: { display: false }, ticks: { color: '#444' } } } };
             const days = {{ loansPerDay|json_encode|raw }};
             const months = {{ loansPerMonth|json_encode|raw }};
             new Chart(document.getElementById('chart-days'), { type: 'bar', options: common,

@@ -14,6 +14,8 @@ use App\Repository\TransferRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Option\ColorScheme;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -113,7 +115,40 @@ class DashboardController extends AbstractDashboardController
     {
         return Dashboard::new()
             ->setTitle('📚 Médiathèques <small>back-office</small>')
-            ->setLocales(['fr']);
+            ->setLocales(['fr'])
+            // Thème clair forcé : en mode sombre de l'OS, nos cartes blanches devenaient illisibles.
+            ->disableDarkMode()
+            ->setDefaultColorScheme(ColorScheme::LIGHT);
+    }
+
+    /** Barre latérale blanche, texte sombre, élément actif vert forêt (couleurs du site public). */
+    public function configureAssets(): Assets
+    {
+        return parent::configureAssets()->addHtmlContentToHead(<<<'HTML'
+            <style>
+                html, html.ea-dark-scheme, body, body.ea-dark-scheme {
+                    color-scheme: light;
+                    --body-bg: #f5f1e8;
+                    --text-color: #222;
+                    --text-muted: #666;
+                    --sidebar-bg: #fff;
+                    --sidebar-border-color: #ece6d8;
+                    --sidebar-logo-color: #222;
+                    --sidebar-menu-color: #333;
+                    --sidebar-menu-icon-color: #666;
+                    --sidebar-menu-header-color: #666;
+                    --sidebar-menu-hover-color: #1f4d3a;
+                    --sidebar-item-hover-bg: #f2efe6;
+                    --sidebar-menu-active-item-bg: #1f4d3a;
+                    --sidebar-menu-active-item-color: #fff;
+                    --link-color: #1f4d3a;
+                    --color-primary: #1f4d3a;
+                }
+                body { background: #f5f1e8; color: #222; }
+                .sidebar, .main-sidebar, .ea-sidebar { background: #fff; color: #222; }
+                .content-header, .content-header h1, .content-title { color: #222; }
+            </style>
+            HTML);
     }
 
     /** Réglages communs à tous les écrans CRUD. */
