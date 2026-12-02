@@ -12,6 +12,6 @@ final class HomeControllerTest extends WebTestCase
         $client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Réseau des médiathèques');
+        self::assertSelectorTextContains('h1', 'Bienvenue dans vos médiathèques');
     }
 }

@@ -54,4 +54,27 @@ class EditionRepository extends ServiceEntityRepository
 
         return new Paginator($qb->getQuery(), fetchJoinCollection: false);
     }
+
+    /**
+     * Vitrine de l'accueil : les dernières éditions entrées au catalogue (id décroissant),
+     * celles qui ont une couverture d'abord.
+     *
+     * @return list<Edition>
+     */
+    public function findShowcase(?WorkType $type, int $limit): array
+    {
+        $qb = $this->createQueryBuilder('e')
+            ->addSelect('w')
+            ->join('e.work', 'w')
+            ->addSelect('CASE WHEN e.coverUrl IS NULL THEN 1 ELSE 0 END AS HIDDEN noCover')
+            ->orderBy('noCover', 'ASC')
+            ->addOrderBy('e.id', 'DESC')
+            ->setMaxResults($limit);
+
+        if (null !== $type) {
+            $qb->andWhere('w.type = :type')->setParameter('type', $type);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

@@ -62,7 +62,7 @@ docker compose exec php bin/phpunit
 
 ## Côté adhérent (niveau 3)
 
-- **Accueil** : animation CSS d'un livre qui s'ouvre (sans JavaScript, respecte « réduire les animations »), citation de Descartes, accès au catalogue et aux deux sites.
+- **Accueil** : bandeau photo pleine largeur avec la citation de Descartes, section « À propos » avec trois chiffres tirés de la base, nouveautés, documents par catégorie (Livres, BD, DVD), pied de page avec les deux sites.
 - **Catalogue** (`/catalogue`) : recherche par titre, auteur ou ISBN, filtres par type et par site, couvertures Open Library, disponibilité par site, pagination.
 - **Fiche** (`/catalogue/{id}`) : détails, exemplaires par site, bouton « Réserver » avec choix du site de retrait.
 - **Mon compte** (`/mon-compte`) : prêts (retard, prolongation), réservations (position dans la file, annulation), historique, pénalités impayées.
@@ -88,6 +88,12 @@ EasyAdmin, sur `/admin`, réservé aux bibliothécaires et aux administrateurs :
 - **adhérents et formules** : la création d'un adhérent crée aussi son compte de connexion ;
 - **circulation en consultation seule** (prêts avec l'état « en retard de N jours », réservations, transferts, pénalités). Elle ne se modifie qu'au travers des règles métier (niveau 2) ;
 - le statut d'un exemplaire n'est jamais saisi à la main, et rien n'est supprimé physiquement (voir `docs/DECISIONS.md`).
+
+## Crédits photos
+
+Photos de l'accueil sous [licence Unsplash](https://unsplash.com/license) (usage libre, sans attribution obligatoire) :
+- bandeau : rayonnages de livres, <https://images.unsplash.com/photo-1507842217343-583bb7270b66> (`assets/images/hero-bibliotheque.jpg`) ;
+- « À propos » : allée de bibliothèque éclairée par des ampoules, <https://images.unsplash.com/photo-1481627834876-b7833e8f5570> (`assets/images/a-propos.jpg`).
 
 ## Documentation
 

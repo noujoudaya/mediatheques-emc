@@ -1,0 +1,8 @@
+<ul class="list-unstyled small mb-0">
+    {% for site in sites %}
+        <li class="mb-2">
+            <a href="{{ path('app_catalogue', {site: site.id}) }}"><strong>{{ site.name }}</strong></a><br>
+            {{ site.address }}
+        </li>
+    {% endfor %}
+</ul>

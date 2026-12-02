@@ -17,41 +17,81 @@
         {% endblock %}
     </head>
     <body class="d-flex flex-column min-vh-100">
-        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+        <nav class="navbar navbar-expand-md site-nav sticky-top">
             <div class="container">
-                <a class="navbar-brand" href="{{ path('app_home') }}">📚 Médiathèques</a>
-                <a class="nav-link text-white me-auto ms-2" href="{{ path('app_catalogue') }}">Catalogue</a>
-                <div class="d-flex align-items-center gap-2">
-                    {% if is_granted('ROLE_MEMBER') %}
-                        <a class="btn btn-sm btn-light" href="{{ path('app_account') }}">Mon compte</a>
-                    {% endif %}
-                    {% if is_granted('ROLE_LIBRARIAN') %}
-                        <a class="btn btn-sm btn-light" href="{{ path('admin') }}">Back-office</a>
-                    {% endif %}
-                    {% if app.user %}
-                        <span class="navbar-text small d-none d-md-inline">{{ app.user.userIdentifier }}</span>
-                        <a class="btn btn-sm btn-outline-light" href="{{ path('app_logout') }}">Déconnexion</a>
-                    {% else %}
-                        <a class="btn btn-sm btn-outline-light" href="{{ path('app_login') }}">Connexion</a>
-                    {% endif %}
+                <a class="brand" href="{{ path('app_home') }}">
+                    <span class="brand-mark" aria-hidden="true">📚</span>
+                    <span>Médiathèques<small>Agadir</small></span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                {% set route = app.request.attributes.get('_route') ?? '' %}
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto gap-md-3">
+                        <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link {{ route starts with 'app_catalogue' or route starts with 'app_edition' ? 'active' }}" href="{{ path('app_catalogue') }}">Catalogue</a></li>
+                        <li class="nav-item"><a class="nav-link {{ route starts with 'app_account' ? 'active' }}" href="{{ path('app_account') }}">Mon espace</a></li>
+                        {% if is_granted('ROLE_LIBRARIAN') %}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('admin') }}">Back-office</a></li>
+                        {% endif %}
+                    </ul>
+                    <div class="d-flex align-items-center gap-2 py-2 py-md-0">
+                        {% if app.user %}
+                            <span class="small text-body-secondary d-none d-lg-inline">{{ app.user.userIdentifier }}</span>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_logout') }}">Déconnexion</a>
+                        {% else %}
+                            <a class="btn btn-primary" href="{{ path('app_login') }}">Connexion</a>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </nav>
 
-        <main class="container py-4 flex-grow-1">
-            {% for type, messages in app.flashes %}
-                {% for message in messages %}
-                    <div class="alert alert-{{ type == 'error' ? 'danger' : type }} alert-dismissible fade show card-soft" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
-                    </div>
-                {% endfor %}
-            {% endfor %}
-            {% block body %}{% endblock %}
+        <main class="flex-grow-1">
+            {% set flashes = app.flashes %}
+            {% if flashes is not empty %}
+                <div class="container pt-4">
+                    {% for type, messages in flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ type == 'error' ? 'danger' : type }} alert-dismissible fade show card-soft" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block main %}
+                <div class="container py-4">{% block body %}{% endblock %}</div>
+            {% endblock %}
         </main>
 
-        <footer class="border-top py-3 text-center text-body-secondary small">
-            Réseau des médiathèques — PFE Challenge EMC
+        <footer class="site-footer pt-5 pb-4 mt-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <span class="brand"><span class="brand-mark" aria-hidden="true">📚</span><span>Médiathèques<small>Agadir</small></span></span>
+                        <p class="small mt-3 mb-0">Deux médiathèques de quartier, un seul catalogue : empruntez, réservez et retirez vos documents dans le site de votre choix.</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h2 class="h6 text-white">Liens</h2>
+                        <ul class="list-unstyled small mb-0">
+                            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                            <li><a href="{{ path('app_catalogue') }}">Catalogue</a></li>
+                            <li><a href="{{ path('app_account') }}">Mon espace</a></li>
+                            <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-5">
+                        <h2 class="h6 text-white">Nos médiathèques</h2>
+                        {{ render(controller('App\\Controller\\HomeController::footerSites')) }}
+                    </div>
+                </div>
+                <hr class="border-secondary my-4">
+                <p class="small mb-0 text-center">Réseau des médiathèques — PFE Challenge EMC · Photos : Unsplash</p>
+            </div>
         </footer>
     </body>
 </html>

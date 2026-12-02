@@ -1,29 +1,70 @@
-/* Médiathèques — styles communs (Bootstrap 5 + palette bleue). */
+/* Médiathèques — styles communs : fond lavande très clair, cartes blanches, accent bleu ciel, texte marine. */
 :root {
-    --med-primary: #0d6efd;
-    --med-primary-dark: #0a4fb8;
-    --med-soft: #eef4ff;
+    --med-bg: #f4f3fb;
+    --med-accent: #1ea0dc;
+    --med-accent-dark: #1683b5;
+    --med-navy: #1b2340;
+    --med-muted: #6b7190;
     --med-radius: 1rem;
-    --med-shadow: 0 .25rem 1rem rgba(13, 38, 76, .08);
-    --med-shadow-hover: 0 .5rem 1.5rem rgba(13, 38, 76, .14);
+    --med-shadow: 0 .25rem 1rem rgba(27, 35, 64, .07);
+    --med-shadow-hover: 0 .6rem 1.6rem rgba(27, 35, 64, .13);
+
+    /* Bootstrap reprend l'accent pour les liens et les boutons « primary ». */
+    --bs-primary: var(--med-accent);
+    --bs-primary-rgb: 30, 160, 220;
+    --bs-link-color: var(--med-accent-dark);
+    --bs-link-color-rgb: 22, 131, 181;
+    --bs-link-hover-color: var(--med-navy);
+    --bs-body-color: var(--med-navy);
+    --bs-emphasis-color: var(--med-navy);
 }
 
-body { background-color: #f6f8fc; }
+body { background-color: var(--med-bg); color: var(--med-navy); }
 
+.btn-primary {
+    --bs-btn-bg: var(--med-accent); --bs-btn-border-color: var(--med-accent);
+    --bs-btn-hover-bg: var(--med-accent-dark); --bs-btn-hover-border-color: var(--med-accent-dark);
+    --bs-btn-active-bg: var(--med-accent-dark); --bs-btn-active-border-color: var(--med-accent-dark);
+    --bs-btn-disabled-bg: var(--med-accent); --bs-btn-disabled-border-color: var(--med-accent);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--med-accent-dark); --bs-btn-border-color: var(--med-accent);
+    --bs-btn-hover-bg: var(--med-accent); --bs-btn-hover-border-color: var(--med-accent);
+    --bs-btn-active-bg: var(--med-accent-dark); --bs-btn-active-border-color: var(--med-accent-dark);
+}
+.btn { border-radius: 2rem; padding-inline: 1.25rem; }
+.text-primary { color: var(--med-accent-dark) !important; }
+.bg-primary { background-color: var(--med-accent) !important; }
+.pagination { --bs-pagination-active-bg: var(--med-accent); --bs-pagination-active-border-color: var(--med-accent); --bs-pagination-color: var(--med-accent-dark); }
+.form-control:focus, .form-select:focus { border-color: var(--med-accent); box-shadow: 0 0 0 .2rem rgba(30, 160, 220, .2); }
+
+/* Barre de navigation blanche. */
+.site-nav { background: #fff; box-shadow: 0 1px 0 rgba(27, 35, 64, .06); }
+.site-nav .nav-link { color: var(--med-navy); font-weight: 500; }
+.site-nav .nav-link:hover, .site-nav .nav-link.active { color: var(--med-accent); }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--med-navy); text-decoration: none; }
+.brand-mark {
+    width: 2.2rem; height: 2.2rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--med-accent); color: #fff; font-size: 1.1rem;
+}
+.brand small { display: block; font-weight: 400; font-size: .72rem; color: var(--med-muted); line-height: 1; }
+
+/* Cartes blanches arrondies à ombre douce. */
 .card-soft {
+    background: #fff;
     border: 0;
     border-radius: var(--med-radius);
     box-shadow: var(--med-shadow);
     transition: box-shadow .2s ease, transform .2s ease;
 }
-a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hover); transform: translateY(-2px); }
+a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hover); transform: translateY(-3px); }
 
 /* Couverture de livre : format 2/3, image ou repli coloré avec le titre. */
 .cover {
     aspect-ratio: 2 / 3;
     border-radius: .6rem;
     overflow: hidden;
-    background: linear-gradient(160deg, var(--med-primary), var(--med-primary-dark));
+    background: linear-gradient(160deg, var(--med-accent), var(--med-navy));
     display: flex; align-items: center; justify-content: center;
 }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
@@ -31,63 +72,36 @@ a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hov
 
 .badge-site { font-weight: 500; }
 .text-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.section-title { font-weight: 700; color: #1b2a4a; }
+.section-title { font-weight: 700; color: var(--med-navy); }
+.eyebrow { color: var(--med-accent); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
 
 /* ---------------------------------------------------------------------------
-   Accueil : un livre fermé s'ouvre (rotation 3D, CSS seul), puis la citation apparaît.
-   L'animation ne joue qu'une fois (pas de répétition) et laisse la place au texte.
-   --------------------------------------------------------------------------- */
-.hero { background: linear-gradient(180deg, var(--med-soft), #fff); border-radius: var(--med-radius); }
-
-.book {
+ * Accueil : bandeau pleine largeur (photo + voile sombre), À propos, Nouveautés, Par catégorie.
+ * ------------------------------------------------------------------------- */
+.hero {
     position: relative;
-    width: min(100%, 560px);
-    min-height: 260px;
-    aspect-ratio: 3 / 2;
-    margin: 0 auto;
-    perspective: 1600px; /* profondeur de la scène 3D */
-}
-.book-page, .book-cover {
-    position: absolute;
-    inset: 0;
-    border-radius: .4rem 1rem 1rem .4rem;
-}
-.book-page {
-    background: #fffdf7;
-    box-shadow: var(--med-shadow-hover), inset 6px 0 12px -6px rgba(0, 0, 0, .25);
-    display: flex; align-items: center; justify-content: center;
-    padding: clamp(1.25rem, 5vw, 3rem);
-}
-.book-cover {
-    background: linear-gradient(135deg, var(--med-primary), var(--med-primary-dark));
+    min-height: clamp(22rem, 62vh, 36rem);
+    display: flex; align-items: center; justify-content: center; text-align: center;
     color: #fff;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: var(--med-shadow-hover);
-    transform-origin: left center;           /* la couverture pivote sur sa reliure */
-    backface-visibility: hidden;             /* invisible une fois retournée */
-    animation: book-open 1.5s cubic-bezier(.6, .05, .3, 1) .4s 1 forwards;
+    background: var(--med-navy) center / cover no-repeat;
 }
-.book-cover::before {                        /* liseré de la reliure */
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
-    background: rgba(0, 0, 0, .18); border-radius: .4rem 0 0 .4rem;
-}
-.book-cover-title { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: .02em; }
-.book-cover-subtitle { opacity: .85; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 20, 40, .55), rgba(15, 20, 40, .72)); }
+.hero-content { position: relative; max-width: 52rem; padding: 3rem 1rem; }
+.hero-title { text-transform: uppercase; font-weight: 800; letter-spacing: .06em; font-size: clamp(1.7rem, 5vw, 3.2rem); }
+.hero-quote { font-size: clamp(.95rem, 2vw, 1.1rem); opacity: .9; font-style: italic; margin: 1rem auto 2rem; max-width: 40rem; }
+.hero .btn-light { color: var(--med-navy); font-weight: 600; padding: .7rem 1.8rem; }
 
-.hero-quote {
-    margin: 0; text-align: center; color: #1b2a4a;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.05rem, 2.6vw, 1.5rem); line-height: 1.5;
-    opacity: 0;
-    animation: fade-in .9s ease 1.8s 1 forwards; /* après l'ouverture du livre */
-}
-.hero-quote footer { margin-top: 1rem; font-size: .9em; color: #5b6b86; font-style: italic; }
+.section { padding-block: 3.5rem; }
+.about-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--med-radius); box-shadow: var(--med-shadow); }
+.stat-number { font-size: 2rem; font-weight: 800; color: var(--med-accent); line-height: 1; }
+.stat-label { color: var(--med-muted); font-size: .9rem; }
 
-@keyframes book-open { to { transform: rotateY(-180deg); } }
-@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--med-accent); --bs-nav-link-color: var(--med-navy); --bs-nav-link-hover-color: var(--med-accent); }
+.nav-pills .nav-link { border-radius: 2rem; padding-inline: 1.3rem; background: #fff; margin: 0 .25rem; box-shadow: var(--med-shadow); }
 
-/* Mouvement réduit demandé par l'utilisateur : pas d'animation, le livre est déjà ouvert. */
-@media (prefers-reduced-motion: reduce) {
-    .book-cover { animation: none; display: none; }
-    .hero-quote { animation: none; opacity: 1; }
-}
+/* Pied de page. */
+.site-footer { background: var(--med-navy); color: rgba(255, 255, 255, .75); }
+.site-footer a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer .brand { color: #fff; }
+.site-footer .brand small { color: rgba(255, 255, 255, .6); }
