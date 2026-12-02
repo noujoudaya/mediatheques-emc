@@ -130,3 +130,9 @@ a.card-soft:hover, .card-soft.card-link:hover { box-shadow: var(--med-shadow-hov
 /* Badges adoucis : plus de vert vif ni de bleu. */
 .badge.text-bg-success, .badge.text-bg-primary, .badge.text-bg-info { background-color: #e3ece6 !important; color: var(--med-accent) !important; }
 .badge.text-bg-warning, .badge.text-bg-danger { background-color: #fbe6dd !important; color: #b9512b !important; }
+
+/* Page de connexion : carte blanche centrée sur le fond crème. */
+.login-wrap { display: flex; justify-content: center; padding-block: clamp(1.5rem, 6vh, 4rem); }
+.login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 16px; box-shadow: 0 .5rem 1.75rem rgba(60, 45, 20, .1); padding: 2.5rem 2rem; }
+.login-card .form-control { background: #fff; border: 1px solid #ddd8cc; border-radius: .6rem; padding: .65rem .85rem; }
+.login-card .form-control:focus { border-color: var(--med-accent); box-shadow: 0 0 0 .2rem rgba(31, 77, 58, .15); }

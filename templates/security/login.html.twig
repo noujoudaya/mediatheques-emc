@@ -3,9 +3,10 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-4">
-            <h1 class="h3 mb-4">Connexion</h1>
+    <div class="login-wrap">
+        <div class="login-card">
+            <p class="brand-title text-center mb-1">Médiathèques</p>
+            <h1 class="h5 text-center text-body-secondary fw-normal mb-4">Connectez-vous à votre espace</h1>
 
             {% if error %}
                 <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
