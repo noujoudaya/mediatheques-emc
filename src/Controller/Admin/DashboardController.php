@@ -6,6 +6,7 @@ use App\Enum\CopyStatus;
 use App\Enum\ReservationStatus;
 use App\Repository\CopyRepository;
 use App\Repository\LoanRepository;
+use App\Repository\MemberRepository;
 use App\Repository\PenaltyRepository;
 use App\Repository\ReservationRepository;
 use App\Repository\TransferRepository;
@@ -34,21 +35,28 @@ class DashboardController extends AbstractDashboardController
         private readonly ReservationRepository $reservations,
         private readonly TransferRepository $transfers,
         private readonly PenaltyRepository $penalties,
+        private readonly MemberRepository $members,
         private readonly ClockInterface $clock,
     ) {
     }
 
     public function index(): Response
     {
+        $byStatus = $this->copies->countByStatus();
+
         return $this->render('admin/dashboard.html.twig', [
-            'copiesByStatus' => $this->copies->countByStatus(),
+            'totalCopies' => array_sum($byStatus),
+            'copiesByStatus' => $byStatus,
             'copyStatuses' => CopyStatus::cases(),
+            'members' => $this->members->count([]),
             'openLoans' => $this->loans->countOpen(),
             'overdueLoans' => $this->loans->countOverdue($this->clock->now()),
-            'waitingReservations' => $this->reservations->countByStatus(ReservationStatus::WAITING),
+            'activeReservations' => $this->reservations->countByStatus(ReservationStatus::WAITING) + $this->reservations->countByStatus(ReservationStatus::READY),
             'readyReservations' => $this->reservations->countByStatus(ReservationStatus::READY),
             'inTransit' => $this->transfers->countInTransit(),
             'unpaidCents' => $this->penalties->sumUnpaidCents(),
+            'movements' => $this->loans->findLatestMovements(8),
+            'now' => $this->clock->now(),
         ]);
     }
 

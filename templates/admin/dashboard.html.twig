@@ -2,34 +2,88 @@
 
 {% block page_title %}Tableau de bord{% endblock %}
 
+{% block head_stylesheets %}
+    {{ parent() }}
+    <style>
+        .stat-card { border: 0; border-radius: 1rem; color: #fff; box-shadow: 0 .25rem 1rem rgba(13, 38, 76, .12); }
+        .stat-card .stat-icon { font-size: 1.8rem; opacity: .85; }
+        .stat-card .stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+        .stat-card .stat-label { font-size: .85rem; opacity: .9; }
+        .panel { border: 0; border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(13, 38, 76, .08); }
+    </style>
+{% endblock %}
+
 {% block main %}
     <div class="row g-3 mb-4">
         {% for card in [
-            {label: 'Prêts en cours', value: openLoans, color: 'primary'},
-            {label: 'Prêts en retard', value: overdueLoans, color: 'danger'},
-            {label: 'Réservations en attente', value: waitingReservations, color: 'warning'},
-            {label: 'Documents à retirer', value: readyReservations, color: 'info'},
-            {label: 'Exemplaires en transit', value: inTransit, color: 'secondary'},
-            {label: 'Pénalités impayées', value: (unpaidCents / 100)|number_format(2, ',', ' ') ~ ' MAD', color: 'dark'},
+            {label: 'Documents (exemplaires)', value: totalCopies, icon: 'fa-book', bg: '#0d6efd'},
+            {label: 'Adhérents', value: members, icon: 'fa-id-card', bg: '#6f42c1'},
+            {label: 'Prêts en cours', value: openLoans, icon: 'fa-right-left', bg: '#0dcaf0'},
+            {label: 'Réservations actives', value: activeReservations, icon: 'fa-hourglass-half', bg: '#fd7e14'},
+            {label: 'Prêts en retard', value: overdueLoans, icon: 'fa-triangle-exclamation', bg: '#dc3545'},
         ] %}
-            <div class="col-6 col-lg-4 col-xl-2">
-                <div class="card border-{{ card.color }} h-100">
-                    <div class="card-body">
-                        <div class="text-muted small">{{ card.label }}</div>
-                        <div class="fs-3 fw-bold text-{{ card.color }}">{{ card.value }}</div>
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="card stat-card h-100" style="background: linear-gradient(135deg, {{ card.bg }}, {{ card.bg }}cc);">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="fa-solid {{ card.icon }} stat-icon" aria-hidden="true"></i>
+                        <div>
+                            <div class="stat-value">{{ card.value|number_format(0, ',', ' ') }}</div>
+                            <div class="stat-label">{{ card.label }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
         {% endfor %}
     </div>
 
-    <h2 class="h5">Exemplaires par statut</h2>
-    <table class="table table-sm w-auto">
-        <tbody>
-        {% for status in copyStatuses %}
-            <tr><td>{{ status|trans }}</td><td class="text-end fw-bold">{{ copiesByStatus[status.value] ?? 0 }}</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    <p class="text-muted small">La circulation est en consultation seule : prêts, retours, réservations et transferts passent par les écrans métier.</p>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="card panel h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Derniers mouvements</h2>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead><tr><th>Date</th><th>Mouvement</th><th>Document</th><th>Adhérent</th><th>Site</th><th>État</th></tr></thead>
+                            <tbody>
+                            {% for loan in movements %}
+                                <tr>
+                                    <td class="text-nowrap small">{{ (loan.returnedAt ?? loan.loanedAt)|date('d/m/Y H:i') }}</td>
+                                    <td>{% if loan.returned %}<span class="badge badge-success">Retour</span>{% else %}<span class="badge badge-primary">Prêt</span>{% endif %}</td>
+                                    <td>{{ loan.copy.edition.work.title }} <span class="text-muted small">({{ loan.copy.barcode }})</span></td>
+                                    <td>{{ loan.member.fullName }}</td>
+                                    <td class="small">{{ loan.copy.site.name|replace({'Médiathèque ': ''}) }}</td>
+                                    <td>
+                                        {% if loan.returned %}<span class="badge badge-secondary">Rendu</span>
+                                        {% elseif loan.overdue(now) %}<span class="badge badge-danger">En retard</span>
+                                        {% else %}<span class="badge badge-info">En cours</span>{% endif %}
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="6" class="text-muted">Aucun mouvement.</td></tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="card panel h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Exemplaires par statut</h2>
+                    <table class="table table-sm mb-3">
+                        <tbody>
+                        {% for status in copyStatuses %}
+                            <tr><td>{{ status|trans }}</td><td class="text-end fw-bold">{{ copiesByStatus[status.value] ?? 0 }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <p class="small mb-1"><i class="fa-solid fa-box-open me-1"></i> {{ readyReservations }} document(s) à retirer</p>
+                    <p class="small mb-1"><i class="fa-solid fa-truck me-1"></i> {{ inTransit }} exemplaire(s) en transit</p>
+                    <p class="small mb-0"><i class="fa-solid fa-coins me-1"></i> {{ (unpaidCents / 100)|number_format(2, ',', ' ') }} MAD de pénalités impayées</p>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

@@ -66,4 +66,16 @@ class LoanRepository extends ServiceEntityRepository
             ->orderBy('l.returnedAt', 'DESC')->setMaxResults($limit)
             ->getQuery()->getResult();
     }
+
+    /** @return list<Loan> derniers mouvements : prêts et retours, le plus récent d'abord (date du dernier événement) */
+    public function findLatestMovements(int $limit = 8): array
+    {
+        return $this->createQueryBuilder('l')
+            ->addSelect('m', 'c', 'e', 'w')
+            ->join('l.member', 'm')->join('l.copy', 'c')->join('c.edition', 'e')->join('e.work', 'w')
+            ->addSelect('COALESCE(l.returnedAt, l.loanedAt) AS HIDDEN lastEvent')
+            ->orderBy('lastEvent', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
+    }
 }
