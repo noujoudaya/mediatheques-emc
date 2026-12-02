@@ -3,6 +3,9 @@
 namespace App\Repository;
 
 use App\Entity\Copy;
+use App\Entity\Edition;
+use App\Entity\Site;
+use App\Enum\CopyStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -25,5 +28,10 @@ class CopyRepository extends ServiceEntityRepository
             ->getQuery()->getArrayResult();
 
         return array_column(array_map(fn ($r) => [$r['status']->value, (int) $r['total']], $rows), 1, 0);
+    }
+
+    public function countAvailableAt(Edition $edition, Site $site): int
+    {
+        return $this->count(['edition' => $edition, 'site' => $site, 'status' => CopyStatus::AVAILABLE]);
     }
 }
